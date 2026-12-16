@@ -296,8 +296,8 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
           <div class="field" id="f-polisi"><label for="polisi">Nomor polisi <em>*</em></label><input id="polisi" name="polisi" placeholder="Contoh: B 1234 XYZ" maxlength="12" style="text-transform:uppercase"><div class="err"></div></div>
         </div>
         <div class="two">
-          <div class="field" id="f-layanan"><label for="layanan">Layanan yang dibutuhkan <em>*</em></label>
-            <select id="layanan" name="layanan"><option value="">Pilih layanan</option></select><div class="err"></div></div>
+          <div class="field" id="f-layanan"><label for="layananSelect">Layanan yang dibutuhkan <em>*</em></label>
+            <select id="layananSelect" name="layanan"><option value="">Pilih layanan</option></select><div class="err"></div></div>
           <div class="field" id="f-tanggal"><label for="tanggal">Tanggal booking <em>*</em></label><input id="tanggal" name="tanggal" type="date"><div class="err"></div></div>
         </div>
         <div class="field" id="f-keluhan"><label for="keluhan">Keluhan kendaraan</label><textarea id="keluhan" name="keluhan" maxlength="500" placeholder="Ceritakan kondisi motor Anda"></textarea><div class="err"></div></div>
@@ -356,7 +356,7 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
     ["14","Cuci Motor","Pencucian motor agar tetap bersih."]
   ];
   var grid = document.getElementById("svcGrid");
-  var sel = document.getElementById("layanan");
+  var sel = document.getElementById("layananSelect");
   services.forEach(function(s){
     var d = document.createElement("div");
     d.className = "svc reveal";
