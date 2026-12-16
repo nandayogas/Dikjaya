@@ -1,0 +1,2 @@
+# Untuk `wrangler dev`. Salin ke .dev.vars (jangan di-commit).
+FIREBASE_SERVICE_ACCOUNT={"type":"service_account","project_id":"...","private_key":"-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n","client_email":"...@....iam.gserviceaccount.com"}

@@ -25,3 +25,9 @@ Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy
 - Rules Firestore tidak membuka seluruh database. Pengunjung hanya bisa membuat booking yang valid.
 - Halaman landing publik (`index.html`) belum terhubung ke Firestore. Itu dikerjakan setelah admin ini diuji.
 - Kode ini belum diuji di lingkungan Anda. Jalankan `npm run build` dan kirim errornya jika ada.
+
+## Tahap A (fondasi sistem bengkel)
+- `firestore.rules` diperluas untuk koleksi baru. Aturan untuk koleksi lama tidak berubah.
+- `worker/` berisi kerangka Cloudflare Worker: verifikasi Firebase ID token, pengecekan admin, dan CORS.
+  Lihat `worker/README.md`.
+- Belum ada perubahan UI admin atau landing. Itu tahap berikutnya.

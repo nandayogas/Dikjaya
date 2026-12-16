@@ -1,0 +1,12 @@
+name = "dikjaya-api"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# Isi dengan project ID Firebase Anda.
+# ALLOWED_ORIGIN: daftar origin admin dipisah koma, contoh https://admin.dikjaya.example
+[vars]
+FIREBASE_PROJECT_ID = "dikjaya-motor"
+ALLOWED_ORIGIN = "http://localhost:3000"
+
+# FIREBASE_SERVICE_ACCOUNT disimpan sebagai secret, JANGAN di sini:
+#   npx wrangler secret put FIREBASE_SERVICE_ACCOUNT

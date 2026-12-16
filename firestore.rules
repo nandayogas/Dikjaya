@@ -20,6 +20,54 @@ service cloud.firestore {
         && d.createdAt == request.time;
     }
 
+    // Paket layanan: nilai harga divalidasi. Pengunjung hanya membaca paket yang aktif.
+    function validPackage(d) {
+      return d.nama is string && d.nama.size() >= 3 && d.nama.size() <= 100
+        && d.deskripsi is string && d.deskripsi.size() <= 500
+        && d.aktif is bool
+        && d.hargaDasar is int && d.hargaDasar >= 0 && d.hargaDasar <= 100000000
+        && d.kategori is string && d.kategori in ['Semua', 'Matic', 'Bebek', 'Sport']
+        && d.estimasiMenit is int && d.estimasiMenit >= 0 && d.estimasiMenit <= 1440
+        && d.butirKerja is list && d.butirKerja.size() <= 30
+        && d.keys().hasOnly(['nama', 'deskripsi', 'aktif', 'hargaDasar', 'kategori', 'estimasiMenit', 'butirKerja', 'urutan', 'createdAt', 'updatedAt'])
+        && d.urutan is int;
+    }
+
+    function validCustomer(d) {
+      return d.nama is string && d.nama.size() >= 3 && d.nama.size() <= 80
+        && d.wa is string && d.wa.matches('^(\\+?62|0)8[0-9]{7,12}$')
+        && (!('alamat' in d) || (d.alamat is string && d.alamat.size() <= 200))
+        && (!('catatan' in d) || (d.catatan is string && d.catatan.size() <= 500))
+        && d.keys().hasOnly(['nama', 'wa', 'alamat', 'catatan', 'createdAt', 'updatedAt']);
+    }
+
+    function validVehicle(d) {
+      return d.customerId is string && d.customerId.size() > 0
+        && d.merek is string && d.merek.size() >= 2 && d.merek.size() <= 40
+        && d.model is string && d.model.size() >= 1 && d.model.size() <= 60
+        && d.kategori is string && d.kategori in ['Matic', 'Bebek', 'Sport']
+        && d.tahun is int && d.tahun >= 1950 && d.tahun <= 2100
+        && d.plat is string && d.plat.size() >= 4 && d.plat.size() <= 12
+        && d.odometer is int && d.odometer >= 0 && d.odometer <= 9999999
+        && (!('noMesin' in d) || (d.noMesin is string && d.noMesin.size() <= 40))
+        && (!('noRangka' in d) || (d.noRangka is string && d.noRangka.size() <= 40))
+        && d.keys().hasOnly(['customerId', 'merek', 'model', 'kategori', 'tahun', 'plat', 'odometer', 'noMesin', 'noRangka', 'createdAt', 'updatedAt']);
+    }
+
+    // Sparepart: stok TIDAK boleh diubah dari client. Hanya Worker yang mengubah stok.
+    function validPart(d) {
+      return d.nama is string && d.nama.size() >= 2 && d.nama.size() <= 120
+        && d.kode is string && d.kode.size() <= 40
+        && d.merek is string && d.merek.size() <= 40
+        && d.hargaBeli is int && d.hargaBeli >= 0
+        && d.hargaJual is int && d.hargaJual >= 0
+        && d.stok is int && d.stok >= 0
+        && d.stokMinimum is int && d.stokMinimum >= 0
+        && d.satuan is string && d.satuan.size() <= 12
+        && d.aktif is bool
+        && d.keys().hasOnly(['nama', 'kode', 'merek', 'hargaBeli', 'hargaJual', 'stok', 'stokMinimum', 'satuan', 'aktif', 'createdAt', 'updatedAt']);
+    }
+
     // Data admin: hanya bisa dibaca oleh admin itu sendiri, tidak bisa diubah dari client.
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
@@ -27,7 +75,6 @@ service cloud.firestore {
     }
 
     // Booking: pengunjung hanya boleh membuat booking yang valid.
-    // Hanya admin yang bisa membaca, mengubah status, dan menghapus.
     match /bookings/{bookingId} {
       allow create: if validBooking(request.resource.data);
       allow read: if isAdmin();
@@ -37,14 +84,13 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Layanan: pengunjung hanya bisa membaca layanan yang aktif. Admin mengelola semuanya.
+    // Layanan lama (koleksi services): tetap seperti semula.
     match /services/{serviceId} {
       allow read: if resource.data.aktif == true || isAdmin();
       allow create, update, delete: if isAdmin();
     }
 
-    // Semua koleksi lain ditutup dulu. Akan dibuka bertahap saat fitur layanan dan galeri dibuat.
-    // Galeri: pengunjung hanya melihat foto yang aktif. Admin mengelola semuanya.
+    // Galeri: tetap seperti semula.
     match /gallery/{photoId} {
       allow read: if resource.data.aktif == true || isAdmin();
       allow create: if isAdmin()
@@ -54,8 +100,79 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Pengaturan landing: boleh dibaca publik (tidak ada data rahasia), hanya admin yang mengubah.
+    // Pengaturan landing: boleh dibaca publik, hanya admin yang mengubah.
     match /website_settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ===== Koleksi baru (Tahap A) =====
+
+    // Paket layanan: publik hanya bisa membaca paket yang aktif.
+    match /servicePackages/{packageId} {
+      allow read: if resource.data.aktif == true || isAdmin();
+      allow create, update: if isAdmin() && validPackage(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Pelanggan dan kendaraan: data pribadi, hanya admin.
+    match /customers/{customerId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && validCustomer(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /vehicles/{vehicleId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && validVehicle(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Work order: admin boleh membuat dan mengubah, tetapi status "Lunas" hanya boleh
+    // diset oleh Worker saat invoice difinalisasi.
+    match /workOrders/{orderId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.status in ['Menunggu', 'Inspeksi']
+        && request.resource.data.nomor is string;
+      allow update: if isAdmin()
+        && request.resource.data.status != 'Lunas'
+        && request.resource.data.nomor == resource.data.nomor;
+      allow delete: if isAdmin() && resource.data.status != 'Lunas';
+    }
+
+    // Sparepart: admin mengelola data master. Stok hanya berubah lewat Worker.
+    match /spareparts/{partId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && validPart(request.resource.data) && request.resource.data.stok == 0;
+      allow update: if isAdmin() && validPart(request.resource.data)
+        && request.resource.data.stok == resource.data.stok;
+      allow delete: if isAdmin();
+    }
+
+    // Koleksi keuangan dan stok: hanya dibaca admin, tidak pernah ditulis dari client.
+    match /inventoryTransactions/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /invoices/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /payments/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Counter nomor invoice dan work order: tidak bisa dibaca maupun ditulis client.
+    match /counters/{id} {
+      allow read, write: if false;
+    }
+
+    // Info bengkel untuk invoice dan landing (nomor, alamat): boleh dibaca publik, admin yang mengubah.
+    match /workshopSettings/{id} {
       allow read: if true;
       allow write: if isAdmin();
     }
