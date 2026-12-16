@@ -31,3 +31,11 @@ Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy
 - `worker/` berisi kerangka Cloudflare Worker: verifikasi Firebase ID token, pengecekan admin, dan CORS.
   Lihat `worker/README.md`.
 - Belum ada perubahan UI admin atau landing. Itu tahap berikutnya.
+
+## Tahap B (paket layanan, pelanggan, kendaraan)
+- `app/admin/packages/`: paket layanan. Tambah, ubah, aktif/nonaktif, hapus. Tombol "Isi paket awal" membuat 7 paket dengan ID tetap, jadi tidak ada duplikat.
+- `app/admin/customers/`: pelanggan dan kendaraan. Satu pelanggan bisa punya banyak kendaraan. Pelanggan yang masih punya kendaraan tidak bisa dihapus.
+- `components/adminUi.js`: header dan gaya bersama untuk halaman admin baru.
+- `lib/servicePackages.js`: daftar paket awal.
+- Aturan Firestore tidak berubah. Halaman ini sudah sesuai dengan aturan yang ada di Tahap A.
+- Worker tidak dipakai di Tahap B.
