@@ -483,11 +483,13 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
       btn.textContent = "Kirim Booking";
       notice.className = "notice show ok";
       notice.textContent = "Booking berhasil dikirim. Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi.";
-    }).catch(function(){
+    }).catch(function(err){
       btn.disabled = false;
       btn.textContent = "Kirim Booking";
       notice.className = "notice show warn";
-      notice.textContent = "Booking belum terkirim. Coba lagi, atau hubungi kami lewat WhatsApp 0858-7767-8180.";
+      var code = (err && (err.code || err.message)) || "tidak diketahui";
+      notice.textContent = "Booking belum terkirim (" + code + "). Coba lagi, atau hubungi kami lewat WhatsApp 0858-7767-8180.";
+      console.error("Booking error:", err);
     });
   });
   });
