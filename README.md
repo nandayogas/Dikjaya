@@ -53,8 +53,8 @@ Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy
 - Nomor work order masih acak, belum berurutan. Penomoran berurutan dibuat di Tahap D lewat counter di Worker.
 - Invoice dan total final (Tahap D).
 
-## Tahap F (landing dari Firestore)
-- `public/index.html`: bagian baru "Paket Servis" membaca `servicePackages` yang aktif, lengkap dengan filter Semua, Matic, Bebek, Sport, harga, estimasi, dan isi pekerjaan.
-- Dropdown layanan di form booking sekarang berisi nama paket aktif. Kalau belum ada paket, dipakai layanan lama (`services`).
-- Perubahan di admin (harga, aktif/nonaktif, isi pekerjaan) langsung terlihat setelah halaman di-refresh.
-- Animasi scroll yang sudah ada tetap dipakai. GSAP belum ditambahkan.
+## Tahap G (tampilan admin)
+- `components/AdminShell.js`: sidebar dengan grup menu (Utama, Servis, Katalog, Konten). Di desktop bisa diciutkan dengan tombol « dan pilihannya diingat di browser. Di HP, menu muncul sebagai drawer lewat tombol ☰.
+- `app/admin/layout.js`: membungkus semua halaman admin dengan sidebar, kecuali halaman login.
+- `components/adminUi.js`: header hanya berisi judul. Menu dan Logout dipindah ke sidebar.
+- Halaman lama (Booking, Layanan, Galeri, Pengaturan) masih punya menu sendiri di bagian atas. Itu bisa dirapikan terpisah.

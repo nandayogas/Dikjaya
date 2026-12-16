@@ -1,28 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { signOut } from "firebase/auth";
-import { auth } from "@/lib/firebase";
-
-export const NAV_LINKS = [
-  { href: "/admin/dashboard", label: "Dashboard" },
-  { href: "/admin/bookings", label: "Booking" },
-  { href: "/admin/services", label: "Layanan" },
-  { href: "/admin/packages", label: "Paket" },
-  { href: "/admin/customers", label: "Pelanggan" },
-  { href: "/admin/workorders", label: "Work Order" },
-  { href: "/admin/spareparts", label: "Sparepart" },
-  { href: "/admin/invoices", label: "Invoice" },
-  { href: "/admin/gallery", label: "Galeri" },
-  { href: "/admin/settings", label: "Pengaturan" },
-];
-
 export const S = {
   card: { background: "#1c1d21", border: "1px solid #2b2d33", borderRadius: 14, padding: 16 },
   label: { display: "grid", gap: 6, fontSize: 14, color: "#b9bcc4" },
   input: {
     background: "#0b0b0c", border: "1px solid #33363e", color: "#fff", borderRadius: 10,
-    padding: "10px 12px", fontSize: 16, minHeight: 44, fontFamily: "inherit",
+    padding: "10px 12px", fontSize: 16, minHeight: 44, fontFamily: "inherit", maxWidth: "100%",
   },
   primaryBtn: {
     background: "#d6161c", color: "#fff", border: 0, borderRadius: 10, padding: "11px 18px",
@@ -48,25 +31,11 @@ export const S = {
   muted: { color: "#b9bcc4", fontSize: 14 },
 };
 
-export function AdminHeader({ title, current }) {
-  const router = useRouter();
-
-  async function logout() {
-    await signOut(auth);
-    router.replace("/admin/login");
-  }
-
+// Judul halaman. Menu navigasi sekarang ada di sidebar (AdminShell).
+export function AdminHeader({ title }) {
   return (
-    <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+    <header>
       <h1 style={{ margin: 0, fontSize: 22 }}>{title}</h1>
-      <nav style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {NAV_LINKS.map((l) => (
-          <a key={l.href} href={l.href} style={{ ...S.linkBtn, ...(l.href === current ? S.activeLink : {}) }}>
-            {l.label}
-          </a>
-        ))}
-        <button onClick={logout} style={S.ghostBtn}>Logout</button>
-      </nav>
     </header>
   );
 }
