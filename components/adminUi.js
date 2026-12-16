@@ -5,6 +5,7 @@ import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
 export const NAV_LINKS = [
+  { href: "/admin/dashboard", label: "Dashboard" },
   { href: "/admin/bookings", label: "Booking" },
   { href: "/admin/services", label: "Layanan" },
   { href: "/admin/packages", label: "Paket" },

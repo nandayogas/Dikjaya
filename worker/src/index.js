@@ -526,13 +526,13 @@ export default {
       if (request.method === "POST" && url.pathname === "/inventory/stock-in") {
         const auth = await requireAdmin(request, env, cors);
         if (auth.response) return auth.response;
-        return await handleStockIn(request, env, cors, auth.uid);
+        return handleStockIn(request, env, cors, auth.uid);
       }
 
       if (request.method === "POST" && url.pathname === "/invoices/finalize") {
         const auth = await requireAdmin(request, env, cors);
         if (auth.response) return auth.response;
-        return await handleFinalize(request, env, cors, auth.uid);
+        return handleFinalize(request, env, cors, auth.uid);
       }
 
       return json({ error: "not_found" }, 404, cors);

@@ -21,7 +21,7 @@ export default function AdminLogin() {
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password);
-      router.replace("/admin/bookings");
+      router.replace("/admin/dashboard");
     } catch (err) {
       setError("Email atau password salah.");
     } finally {
