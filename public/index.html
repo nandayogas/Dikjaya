@@ -183,6 +183,9 @@ html.js .reveal.in{opacity:1;transform:none}
   .rise,.reveal{opacity:1;transform:none}
 }
 
+.ih{display:flex;align-items:center;gap:10px}
+.ih svg{flex:0 0 20px;color:var(--yellow)}
+.info-card:hover .ih svg{color:var(--red)}
 /* ===== immersive layer ===== */
 body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
@@ -271,7 +274,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
     <p class="rise d3" id="heroDesc">Servis rutin, injeksi, karburator, kelistrikan, hingga CVT matic. Ditangani mekanik profesional dengan pengerjaan teliti dan harga yang bersahabat.</p>
     <div class="hero-btns rise d4">
       <a href="#booking" class="btn btn-red">Booking Servis</a>
-      <a href="#kontak" class="btn btn-ghost">Hubungi Kami</a>
+      <a href="#kontak" class="btn btn-ghost"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>Hubungi Kami</a>
     </div>
     <div class="hero-tags rise d4">
       <span class="tag"><b>Teknisi</b> Profesional</span>
@@ -413,10 +416,10 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
       <h2>Hubungi <span class="metal">Kami</span></h2>
     </div>
     <div class="book-info" style="margin-top:18px">
-      <div class="info-card reveal"><h3>Alamat</h3><p id="kontakAlamat">Bengkel DIKJAYA MOTOR, RT.5/RW.3 Menggungan, Soropadan, Tawangsari, Kec. Pengasih, Kab. Kulon Progo, DI Yogyakarta 55652</p></div>
-      <div class="info-card reveal"><h3>WhatsApp</h3><p><a id="kontakWa" href="https://wa.me/6285877678180" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700">+62 858-7767-8180</a></p></div>
-      <div class="info-card reveal"><h3>Jam Operasional</h3><p id="kontakJam" style="white-space:pre-line">Senin sampai Minggu, pukul 08.00 sampai 17.00.<br>Hari Jumat libur.</p></div>
-      <div class="info-card reveal"><h3>Google Maps</h3><p><a id="kontakMaps" href="https://maps.app.goo.gl/LUAYxsZRrbyjBpuv9" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700">Buka lokasi di Google Maps</a></p></div>
+      <div class="info-card reveal"><h3 class="ih"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Alamat</h3><p id="kontakAlamat">Bengkel DIKJAYA MOTOR, RT.5/RW.3 Menggungan, Soropadan, Tawangsari, Kec. Pengasih, Kab. Kulon Progo, DI Yogyakarta 55652</p></div>
+      <div class="info-card reveal"><h3 class="ih"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</h3><p><a id="kontakWa" href="https://wa.me/6285877678180" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700">+62 858-7767-8180</a></p></div>
+      <div class="info-card reveal"><h3 class="ih"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jam Operasional</h3><p id="kontakJam" style="white-space:pre-line">Senin sampai Minggu, pukul 08.00 sampai 17.00.<br>Hari Jumat libur.</p></div>
+      <div class="info-card reveal"><h3 class="ih"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Google Maps</h3><p><a id="kontakMaps" href="https://maps.app.goo.gl/LUAYxsZRrbyjBpuv9" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700">Buka lokasi di Google Maps</a></p></div>
     </div>
   </div>
 </section>
