@@ -454,22 +454,72 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
       notice.textContent = "Periksa kembali isian yang ditandai.";
       return;
     }
-    var layananVal = val("layanan");
-    var msg = "Halo DIKJAYA MOTOR, saya ingin booking servis.\n\n" +
-      "Nama: " + val("nama") + "\n" +
-      "No. WhatsApp: " + val("wa") + "\n" +
-      "Jenis motor: " + val("motor") + "\n" +
-      "Nomor polisi: " + val("polisi").toUpperCase() + "\n" +
-      "Layanan: " + layananVal + "\n" +
-      "Tanggal booking: " + val("tanggal") + "\n" +
-      "Keluhan: " + (val("keluhan") || "-");
-    var url = "https://wa.me/6285877678180?text=" + encodeURIComponent(msg);
+    var data = {
+      nama: val("nama"),
+      wa: val("wa").replace(/[\s-]/g, ""),
+      motor: val("motor"),
+      polisi: val("polisi").toUpperCase(),
+      layanan: val("layanan"),
+      tanggal: val("tanggal"),
+      keluhan: val("keluhan")
+    };
+    btn.disabled = true;
+    btn.textContent = "Mengirim...";
     notice.className = "notice show ok";
-    notice.textContent = "Membuka WhatsApp bengkel. Jika tidak terbuka, hubungi langsung 0858-7767-8180.";
-    window.open(url, "_blank", "noopener");
+    notice.textContent = "Mengirim booking...";
+
+    var save = window.__saveBooking;
+    if (!save) {
+      btn.disabled = false;
+      btn.textContent = "Kirim Booking";
+      notice.className = "notice show warn";
+      notice.textContent = "Sistem booking belum siap. Silakan coba lagi, atau hubungi kami lewat WhatsApp 0858-7767-8180.";
+      return;
+    }
+
+    save(data).then(function(){
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = "Kirim Booking";
+      notice.className = "notice show ok";
+      notice.textContent = "Booking berhasil dikirim. Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi.";
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = "Kirim Booking";
+      notice.className = "notice show warn";
+      notice.textContent = "Booking belum terkirim. Coba lagi, atau hubungi kami lewat WhatsApp 0858-7767-8180.";
+    });
   });
   });
 })();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyA2UqEtkJVuKQy3MUlXlSIwQBQO9kAxFP0",
+  authDomain: "dikjaya-motor.firebaseapp.com",
+  projectId: "dikjaya-motor",
+  storageBucket: "dikjaya-motor.firebasestorage.app",
+  messagingSenderId: "959508760029",
+  appId: "1:959508760029:web:bfb62be1fee50e4ef66234"
+});
+const db = getFirestore(app);
+
+window.__saveBooking = function (d) {
+  return addDoc(collection(db, "bookings"), {
+    nama: d.nama,
+    wa: d.wa,
+    motor: d.motor,
+    polisi: d.polisi,
+    layanan: d.layanan,
+    tanggal: d.tanggal,
+    keluhan: d.keluhan,
+    status: "Menunggu",
+    createdAt: serverTimestamp()
+  });
+};
 </script>
 </body>
 </html>
