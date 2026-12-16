@@ -338,41 +338,6 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
 
 <script>
 (function(){
-  // Layanan (dari brief)
-  var services = [
-    ["01","Servis Rutin dan Berkala","Perawatan berkala sesuai kebutuhan motor."],
-    ["02","Servis Injeksi (FI)","Pemeriksaan dan perbaikan sistem injeksi."],
-    ["03","Servis Karburator","Pembersihan dan penyetelan karburator."],
-    ["04","Tune Up Mesin","Penyetelan mesin agar performa kembali optimal."],
-    ["05","Perbaikan Kelistrikan","Pemeriksaan dan perbaikan kelistrikan motor."],
-    ["06","Perbaikan Starter dan Pengapian","Perbaikan sistem starter dan pengapian."],
-    ["07","Ganti Oli Mesin dan Gardan","Penggantian oli mesin dan gardan."],
-    ["08","Ganti Kampas Rem","Penggantian kampas rem untuk keamanan berkendara."],
-    ["09","Servis CVT Motor Matic","Perawatan dan perbaikan CVT motor matic."],
-    ["10","Ganti Ban dan Tambal Ban","Penggantian ban dan layanan tambal ban."],
-    ["11","Aki dan Sistem Pengisian","Pemeriksaan aki dan sistem pengisian."],
-    ["12","Penggantian Sparepart","Penggantian sparepart sesuai kebutuhan."],
-    ["13","Pemeriksaan dan Perbaikan Mesin","Pemeriksaan menyeluruh dan perbaikan mesin."],
-    ["14","Cuci Motor","Pencucian motor agar tetap bersih."]
-  ];
-  var grid = document.getElementById("svcGrid");
-  var sel = document.getElementById("layananSelect");
-  services.forEach(function(s){
-    var d = document.createElement("div");
-    d.className = "svc reveal";
-    var ico = document.createElement("div");
-    ico.className = "svc-ico"; ico.textContent = s[0];
-    var t = document.createElement("div");
-    var h = document.createElement("h3"); h.textContent = s[1];
-    var p = document.createElement("p"); p.textContent = s[2];
-    t.appendChild(h); t.appendChild(p);
-    d.appendChild(ico); d.appendChild(t);
-    grid.appendChild(d);
-    var o = document.createElement("option");
-    o.value = s[1]; o.textContent = s[1];
-    sel.appendChild(o);
-  });
-
   // Menu mobile
   var burger = document.getElementById("burger");
   var drawer = document.getElementById("drawer");
@@ -496,7 +461,7 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyA2UqEtkJVuKQy3MUlXlSIwQBQO9kAxFP0",
@@ -521,6 +486,68 @@ window.__saveBooking = function (d) {
     createdAt: serverTimestamp()
   });
 };
+
+async function loadServices() {
+  var grid = document.getElementById("svcGrid");
+  var sel = document.getElementById("layananSelect");
+  grid.innerHTML = "";
+  var loading = document.createElement("p");
+  loading.className = "empty";
+  loading.textContent = "Memuat layanan...";
+  grid.appendChild(loading);
+  try {
+    var snap = await getDocs(query(collection(db, "services"), where("aktif", "==", true)));
+    var items = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+    items.sort(function (a, b) { return (a.urutan || 0) - (b.urutan || 0); });
+    grid.innerHTML = "";
+    sel.length = 1;
+    if (!items.length) {
+      var none = document.createElement("p");
+      none.className = "empty";
+      none.textContent = "Daftar layanan sedang disiapkan.";
+      grid.appendChild(none);
+      return;
+    }
+    items.forEach(function (s, i) {
+      var card = document.createElement("div");
+      card.className = "svc";
+      var ico = document.createElement("div");
+      ico.className = "svc-ico";
+      ico.textContent = String(i + 1).padStart(2, "0");
+      var body = document.createElement("div");
+      var h = document.createElement("h3");
+      h.textContent = s.nama;
+      var p = document.createElement("p");
+      p.textContent = s.deskripsi || "";
+      body.appendChild(h);
+      body.appendChild(p);
+      if (s.harga) {
+        var price = document.createElement("p");
+        price.style.color = "var(--yellow)";
+        price.style.fontWeight = "700";
+        price.style.marginTop = "6px";
+        price.textContent = s.harga;
+        body.appendChild(price);
+      }
+      card.appendChild(ico);
+      card.appendChild(body);
+      grid.appendChild(card);
+
+      var o = document.createElement("option");
+      o.value = s.nama;
+      o.textContent = s.nama;
+      sel.appendChild(o);
+    });
+  } catch (err) {
+    console.error("Gagal memuat layanan:", err);
+    grid.innerHTML = "";
+    var fail = document.createElement("p");
+    fail.className = "empty";
+    fail.textContent = "Layanan belum bisa dimuat. Coba muat ulang halaman.";
+    grid.appendChild(fail);
+  }
+}
+loadServices();
 </script>
 </body>
 </html>

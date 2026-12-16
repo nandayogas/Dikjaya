@@ -37,6 +37,12 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Layanan: pengunjung hanya bisa membaca layanan yang aktif. Admin mengelola semuanya.
+    match /services/{serviceId} {
+      allow read: if resource.data.aktif == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
     // Semua koleksi lain ditutup dulu. Akan dibuka bertahap saat fitur layanan dan galeri dibuat.
     match /{document=**} {
       allow read, write: if false;

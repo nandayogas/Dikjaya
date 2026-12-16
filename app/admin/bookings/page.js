@@ -90,7 +90,7 @@ export default function AdminBookings() {
     <main style={{ maxWidth: 960, margin: "0 auto", padding: 18 }}>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
         <h1 style={{ margin: 0, fontSize: 22 }}>Booking Servis</h1>
-        <button onClick={logout} style={ghostBtn}>Logout</button>
+        <div style={{ display: "flex", gap: 10 }}><a href="/admin/services" style={{ ...ghostBtn, textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Layanan</a><button onClick={logout} style={ghostBtn}>Logout</button></div>
       </header>
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12, margin: "18px 0" }}>
