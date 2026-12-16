@@ -308,7 +308,7 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
     <aside class="book-info reveal">
       <div class="info-card"><h3>Cara kerja booking</h3><p>Setelah formulir dikirim, booking masuk ke antrean dengan status <b>Menunggu</b> hingga dikonfirmasi bengkel.</p></div>
       <div class="info-card"><h3>Status servis</h3><p>Menunggu, Dikonfirmasi, Dikerjakan, Selesai, atau Dibatalkan.</p></div>
-      <div class="info-card"><h3>Catatan</h3><p class="empty">Booking belum tersimpan ke database. Fitur ini aktif setelah backend Firebase dihubungkan.</p></div>
+      <div class="info-card"><h3>Kirim booking</h3><p>Formulir akan terbuka di WhatsApp bengkel dengan data Anda sudah terisi. Tinggal tekan kirim.</p></div>
     </aside>
   </div>
 </section>
@@ -321,10 +321,10 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
       <h2>Hubungi <span class="metal">Kami</span></h2>
     </div>
     <div class="book-info" style="margin-top:18px">
-      <div class="info-card reveal"><h3>Alamat</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
-      <div class="info-card reveal"><h3>WhatsApp</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
+      <div class="info-card reveal"><h3>Alamat</h3><p>Bengkel DIKJAYA MOTOR, RT.5/RW.3 Menggungan, Soropadan, Tawangsari, Kec. Pengasih, Kab. Kulon Progo, DI Yogyakarta 55652</p></div>
+      <div class="info-card reveal"><h3>WhatsApp</h3><p><a href="https://wa.me/6285877678180" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700">+62 858-7767-8180</a></p></div>
       <div class="info-card reveal"><h3>Jam Operasional</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
-      <div class="info-card reveal"><h3>Google Maps</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
+      <div class="info-card reveal"><h3>Google Maps</h3><p><a href="https://maps.app.goo.gl/LUAYxsZRrbyjBpuv9" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700">Buka lokasi di Google Maps</a></p></div>
       <div class="info-card reveal"><h3>Media Sosial</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
     </div>
   </div>
@@ -455,15 +455,20 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
       notice.textContent = "Periksa kembali isian yang ditandai.";
       return;
     }
-    // Belum terhubung ke Firebase: data tidak dikirim ke database.
-    btn.disabled = true;
-    btn.textContent = "Memproses...";
-    setTimeout(function(){
-      btn.disabled = false;
-      btn.textContent = "Kirim Booking";
-      notice.className = "notice show warn";
-      notice.textContent = "Formulir sudah valid, tetapi booking belum bisa disimpan. Backend Firebase belum dihubungkan. Silakan hubungi bengkel langsung setelah nomor WhatsApp diisi melalui admin.";
-    }, 900);
+    var layananVal = val("layanan");
+    var msg = "Halo DIKJAYA MOTOR, saya ingin booking servis.\n\n" +
+      "Nama: " + val("nama") + "\n" +
+      "No. WhatsApp: " + val("wa") + "\n" +
+      "Jenis motor: " + val("motor") + "\n" +
+      "Nomor polisi: " + val("polisi").toUpperCase() + "\n" +
+      "Layanan: " + layananVal + "\n" +
+      "Tanggal booking: " + val("tanggal") + "\n" +
+      "Keluhan: " + (val("keluhan") || "-");
+    var url = "https://wa.me/6285877678180?text=" + encodeURIComponent(msg);
+    notice.className = "notice show ok";
+    notice.textContent = "Membuka WhatsApp bengkel. Jika tidak terbuka, hubungi langsung 0858-7767-8180.";
+    window.open(url, "_blank", "noopener");
+  });
   });
 })();
 </script>
