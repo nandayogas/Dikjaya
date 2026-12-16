@@ -39,3 +39,16 @@ Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy
 - `lib/servicePackages.js`: daftar paket awal.
 - Aturan Firestore tidak berubah. Halaman ini sudah sesuai dengan aturan yang ada di Tahap A.
 - Worker tidak dipakai di Tahap B.
+
+## Tahap C (sparepart, stok, work order)
+- `app/admin/spareparts/`: master sparepart, stok minimum, peringatan stok menipis, stok masuk, dan riwayat stok.
+- `app/admin/workorders/`: work order dengan nomor unik (WO-YYYYMMDD-XXXX), perubahan status, item paket, sparepart, dan pekerjaan tambahan.
+- Pekerjaan tambahan hanya dihitung ke total yang disetujui kalau sudah ditandai "disetujui pelanggan".
+- Stok sekarang hanya bisa berubah lewat Worker (`POST /inventory/stock-in`). Browser tidak bisa mengubah `stok` langsung.
+- Aturan Firestore: ditambah kolom `modelKompatibel` pada sparepart. Harus di-deploy ulang.
+- Env baru di Vercel: `NEXT_PUBLIC_WORKER_URL` = URL Worker, contoh `https://dikjaya-api.nandayoga711.workers.dev` (tanpa garis miring di akhir).
+
+## Belum ada di Tahap C
+- Pengurangan stok saat invoice dibuat (Tahap D).
+- Nomor work order masih acak, belum berurutan. Penomoran berurutan dibuat di Tahap D lewat counter di Worker.
+- Invoice dan total final (Tahap D).

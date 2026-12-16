@@ -9,6 +9,8 @@ export const NAV_LINKS = [
   { href: "/admin/services", label: "Layanan" },
   { href: "/admin/packages", label: "Paket" },
   { href: "/admin/customers", label: "Pelanggan" },
+  { href: "/admin/workorders", label: "Work Order" },
+  { href: "/admin/spareparts", label: "Sparepart" },
   { href: "/admin/gallery", label: "Galeri" },
   { href: "/admin/settings", label: "Pengaturan" },
 ];

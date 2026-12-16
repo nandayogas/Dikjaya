@@ -1,11 +1,9 @@
 import { jwtVerify, importX509, importPKCS8, SignJWT, decodeProtectedHeader } from "jose";
 
-// Endpoint sertifikat publik Firebase Auth (format X.509 per kid).
 const CERTS_URL =
   "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
 const DATASTORE_SCOPE = "https://www.googleapis.com/auth/datastore";
 
-// Cache sederhana di dalam isolate. Aman karena hanya menyimpan data publik atau token yang sudah kedaluwarsa otomatis.
 let certCache = { certs: null, expires: 0 };
 let tokenCache = { value: null, expires: 0 };
 
@@ -100,18 +98,34 @@ async function getServiceAccessToken(env) {
   return tokenCache.value;
 }
 
-function firestoreDocUrl(env, path) {
-  return `https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents/${path}`;
+function firestoreBase(env) {
+  return `https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+}
+
+function docBase(env) {
+  return `projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 }
 
 // Mengembalikan objek dokumen Firestore (format REST) atau null jika tidak ada.
 export async function firestoreGetDoc(env, path) {
   const token = await getServiceAccessToken(env);
-  const res = await fetch(firestoreDocUrl(env, path), {
+  const res = await fetch(`${firestoreBase(env)}/${path}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error("firestore_read_failed");
+  return res.json();
+}
+
+// Menulis banyak dokumen sekaligus. Semua berhasil atau semua gagal.
+async function firestoreCommit(env, writes) {
+  const token = await getServiceAccessToken(env);
+  const res = await fetch(`${firestoreBase(env)}:commit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify({ writes }),
+  });
+  if (!res.ok) throw new Error("firestore_commit_failed");
   return res.json();
 }
 
@@ -139,6 +153,63 @@ async function requireAdmin(request, env, cors) {
   return { uid: payload.sub };
 }
 
+// ---------- Stok masuk ----------
+
+// Body: { partId, qty, catatan }
+// Stok ditambah dengan transform increment di dalam satu commit bersama catatan transaksi.
+async function handleStockIn(request, env, cors, uid) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad_request" }, 400, cors);
+  }
+
+  const partId = typeof body.partId === "string" ? body.partId : "";
+  const qty = Number(body.qty);
+  const catatan = typeof body.catatan === "string" ? body.catatan.trim().slice(0, 200) : "";
+
+  if (!/^[A-Za-z0-9_-]{6,40}$/.test(partId)) return json({ error: "invalid_part" }, 400, cors);
+  if (!Number.isInteger(qty) || qty < 1 || qty > 100000) return json({ error: "invalid_qty" }, 400, cors);
+
+  const part = await firestoreGetDoc(env, `spareparts/${partId}`);
+  if (!part) return json({ error: "part_not_found" }, 404, cors);
+
+  const f = part.fields || {};
+  const stokSebelum = Number(f.stok?.integerValue ?? 0);
+  const namaPart = f.nama?.stringValue ?? "";
+  const txId = crypto.randomUUID();
+  const base = docBase(env);
+
+  await firestoreCommit(env, [
+    {
+      transform: {
+        document: `${base}/spareparts/${partId}`,
+        fieldTransforms: [{ fieldPath: "stok", increment: { integerValue: String(qty) } }],
+      },
+      currentDocument: { exists: true },
+    },
+    {
+      update: {
+        name: `${base}/inventoryTransactions/${txId}`,
+        fields: {
+          partId: { stringValue: partId },
+          namaPart: { stringValue: namaPart },
+          tipe: { stringValue: "masuk" },
+          qty: { integerValue: String(qty) },
+          stokSebelum: { integerValue: String(stokSebelum) },
+          catatan: { stringValue: catatan },
+          oleh: { stringValue: uid },
+          createdAt: { timestampValue: new Date().toISOString() },
+        },
+      },
+      currentDocument: { exists: false },
+    },
+  ]);
+
+  return json({ ok: true, transaksi: txId, stokSebelum }, 200, cors);
+}
+
 // ---------- Router ----------
 
 export default {
@@ -162,10 +233,14 @@ export default {
         return json({ uid: auth.uid, role: "admin" }, 200, cors);
       }
 
-      // Endpoint bisnis (paket, work order, stok, invoice) ditambahkan di Tahap B sampai E.
+      if (request.method === "POST" && url.pathname === "/inventory/stock-in") {
+        const auth = await requireAdmin(request, env, cors);
+        if (auth.response) return auth.response;
+        return handleStockIn(request, env, cors, auth.uid);
+      }
+
       return json({ error: "not_found" }, 404, cors);
     } catch (err) {
-      // Detail error hanya masuk log, tidak dikirim ke browser.
       console.error("worker_error", err && err.message);
       return json({ error: "server_error" }, 500, cors);
     }

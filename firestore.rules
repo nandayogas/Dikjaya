@@ -65,7 +65,8 @@ service cloud.firestore {
         && d.stokMinimum is int && d.stokMinimum >= 0
         && d.satuan is string && d.satuan.size() <= 12
         && d.aktif is bool
-        && d.keys().hasOnly(['nama', 'kode', 'merek', 'hargaBeli', 'hargaJual', 'stok', 'stokMinimum', 'satuan', 'aktif', 'createdAt', 'updatedAt']);
+        && (!('modelKompatibel' in d) || (d.modelKompatibel is string && d.modelKompatibel.size() <= 200))
+        && d.keys().hasOnly(['nama', 'kode', 'merek', 'modelKompatibel', 'hargaBeli', 'hargaJual', 'stok', 'stokMinimum', 'satuan', 'aktif', 'createdAt', 'updatedAt']);
     }
 
     // Data admin: hanya bisa dibaca oleh admin itu sendiri, tidak bisa diubah dari client.
