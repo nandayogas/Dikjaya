@@ -230,6 +230,37 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
 
 @media (min-width:900px){ .hero h1{font-size:clamp(2.6rem,5vw,4.2rem)} }
 @media (max-width:899px){ .hero{min-height:auto;align-items:flex-start;padding:104px 0 56px} .hero-bg span{width:110vw} }
+
+/* ===== desain baru: fitur, kartu cepat, footer ===== */
+.feat-strip{background:linear-gradient(90deg,#0d0d0f,#17181c 50%,#0d0d0f);border-top:1px solid #2b2d33;border-bottom:1px solid #2b2d33;position:relative;overflow:hidden;padding:0;transform:skewY(-1.2deg);margin-top:8px;box-shadow:0 0 0 1px rgba(214,22,28,.15)}
+.feat-strip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.feat-in{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:14px 18px;transform:skewY(1.2deg)}
+.feat{display:flex;align-items:center;gap:12px;padding:12px 10px;min-width:0}
+.feat svg{flex:0 0 22px;color:var(--red)}
+.feat b{display:block;font-family:"Montserrat",sans-serif;font-size:.88rem;line-height:1.2}
+.feat span{display:block;color:var(--muted);font-size:.8rem;line-height:1.2}
+@media(min-width:900px){.feat-in{grid-template-columns:repeat(4,1fr)}.feat+.feat{border-left:1px solid #2b2d33}}
+
+.quick{padding:40px 0 10px;background:var(--black)}
+.quick-grid{display:grid;gap:14px;grid-template-columns:1fr}
+.qcard{position:relative;display:block;overflow:hidden;border-radius:16px;padding:22px;background:linear-gradient(160deg,#1c1d21,#101113);border:1px solid #2b2d33;color:#fff;min-height:170px}
+.qcard::before{content:"";position:absolute;left:0;top:0;width:36px;height:100%;background:linear-gradient(180deg,var(--red),transparent);opacity:.9;transform:skewX(-12deg);transform-origin:top}
+.qk{font-family:"Montserrat",sans-serif;font-weight:800;font-size:1.05rem;color:#fff;margin-bottom:8px;padding-left:12px}
+.qcard h3{font-family:"Montserrat",sans-serif;font-size:1.5rem;color:#fff;padding-left:12px}
+.qd{color:var(--muted);font-size:.92rem;padding-left:12px;margin-top:6px}
+.qcard-cta{background:radial-gradient(120% 120% at 100% 0%,rgba(214,22,28,.35),transparent 60%),linear-gradient(160deg,#1c1d21,#101113)}
+.qbtn{margin:16px 0 0 12px;gap:8px}
+.qrow{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.9rem;margin-top:12px;padding-left:12px}
+.qrow svg{flex:0 0 20px;color:var(--red);margin-top:2px}
+.qrow a{color:#fff;font-weight:700}
+.qlink{display:inline-block;margin:18px 0 0 12px;color:var(--yellow);font-weight:700}
+.qcard:hover{border-color:var(--red);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+@media(min-width:900px){.quick-grid{grid-template-columns:1fr 1fr 1fr}}
+
+.socials{display:flex;gap:10px;align-items:center}
+.socials a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1c1d21;border:1px solid #2b2d33;color:#fff;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.socials a:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.socials svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -245,7 +276,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
       <a href="#beranda">Beranda</a>
       <a href="#tentang">Tentang Kami</a>
       <a href="#layanan">Layanan</a>
-      <a href="#paket">Paket</a>
+      <a href="#paket">Paket Servis</a>
       <a href="#galeri">Galeri</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -256,7 +287,7 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
     <a href="#beranda">Beranda</a>
     <a href="#tentang">Tentang Kami</a>
     <a href="#layanan">Layanan</a>
-    <a href="#paket">Paket</a>
+    <a href="#paket">Paket Servis</a>
     <a href="#galeri">Galeri</a>
     <a href="#kontak">Kontak</a>
     <a href="#booking" class="btn btn-red" style="margin-top:10px;border:none;justify-content:center">Booking Servis</a>
@@ -284,12 +315,37 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <div class="tg"><span>Servis Rutin</span><i></i><span>Injeksi</span><i></i><span>Karburator</span><i></i><span>CVT Matic</span><i></i><span>Kelistrikan</span><i></i><span>Tune Up Mesin</span><i></i><span>Ganti Oli</span><i></i><span>Kampas Rem</span><i></i></div>
-    <div class="tg"><span>Servis Rutin</span><i></i><span>Injeksi</span><i></i><span>Karburator</span><i></i><span>CVT Matic</span><i></i><span>Kelistrikan</span><i></i><span>Tune Up Mesin</span><i></i><span>Ganti Oli</span><i></i><span>Kampas Rem</span><i></i></div>
+<div class="feat-strip reveal">
+  <div class="wrap feat-in">
+    <div class="feat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><div><b>Teknisi</b><span>Berpengalaman</span></div></div>
+    <div class="feat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Proses Cepat</b><span>&amp; Tepat</span></div></div>
+    <div class="feat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10h4zM7 10l4-7a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2l-1 7a2 2 0 0 1-2 2H7"/></svg><div><b>Harga Transparan</b><span>&amp; Terjangkau</span></div></div>
+    <div class="feat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg><div><b>Pelayanan Ramah</b><span>&amp; Profesional</span></div></div>
   </div>
 </div>
+
+<!-- KARTU CEPAT -->
+<section class="quick">
+  <div class="wrap quick-grid">
+    <a href="#booking" class="qcard qcard-cta reveal">
+      <p class="qk">Pesan Jadwal Servis</p>
+      <h3>Sekarang</h3>
+      <p class="qd">Isi formulir booking untuk melakukan servis motor Anda dengan mudah.</p>
+      <span class="btn btn-red qbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Booking Sekarang</span>
+    </a>
+    <div class="qcard reveal">
+      <p class="qk">Hubungi Kami</p>
+      <div class="qrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Bengkel DIKJAYA MOTOR, Soropadan, Tawangsari, Kec. Pengasih, Kab. Kulon Progo, DIY</span></div>
+      <div class="qrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg><a href="https://wa.me/6285877678180" target="_blank" rel="noopener">+62 858-7767-8180</a></div>
+      <div class="qrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Senin sampai Minggu, 08.00 sampai 17.00. Jumat libur.</span></div>
+    </div>
+    <a href="#galeri" class="qcard reveal">
+      <p class="qk">Galeri Bengkel</p>
+      <p class="qd">Dokumentasi kegiatan kami di bengkel.</p>
+      <span class="qlink">Lihat Galeri &rarr;</span>
+    </a>
+  </div>
+</section>
 
 <!-- TENTANG -->
 <section class="about" id="tentang">
@@ -427,6 +483,13 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
 <footer>
   <div class="wrap row">
     <span><b style="color:var(--white)">DIKJAYA MOTOR</b> &middot; Motor Sehat, Perjalanan Aman!</span>
+    <div class="socials">
+      <a href="https://wa.me/6285877678180" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v12a3 3 0 1 0 3-3"/><path d="M12 3c.5 3 2.5 5 6 5"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    </div>
     <span>&copy; 2026 DIKJAYA MOTOR</span>
   </div>
 </footer>
