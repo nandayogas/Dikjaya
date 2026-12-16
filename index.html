@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DIKJAYA MOTOR - Bengkel dan Perawatan Motor</title>
+<meta name="claude:search" content="Landing page bengkel sepeda motor DIKJAYA MOTOR dengan profil bengkel, daftar layanan servis, galeri, dan formulir booking servis. Tampilan merah, hitam, kuning, dan putih bertema automotive workshop.">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+:root{
+  --red:#d6161c; --red-d:#8f0c10; --black:#0b0b0c; --ink:#16171a; --panel:#1c1d21;
+  --yellow:#ffc600; --white:#ffffff; --muted:#b9bcc4; --line:#2b2d33;
+  --metal:linear-gradient(135deg,#f4f5f7 0%,#9da2ab 45%,#e9ebef 60%,#7d828b 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:64px 0;position:relative}
+h1,h2,h3{font-weight:800;letter-spacing:.2px;line-height:1.15}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px}
+.eyebrow{color:var(--yellow);font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--muted);max-width:640px}
+.metal{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;min-height:46px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-red{background:var(--red);color:var(--white);box-shadow:0 8px 22px rgba(214,22,28,.35)}
+.btn-red:hover{background:#ea2026}
+.btn-ghost{border-color:var(--metal-line,#6b707a);color:var(--white);background:transparent}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+/* navbar */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(11,11,12,.92);border-bottom:1px solid var(--line);transition:background .3s}
+.nav-in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;letter-spacing:.5px}
+.badge-logo{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff3b40,var(--red-d));display:grid;place-items:center;box-shadow:inset 0 0 0 2px #c9ccd2,0 0 0 1px #000;font-weight:900;font-size:.6rem;color:var(--yellow);letter-spacing:.5px;text-align:center;line-height:1}
+.menu{display:none;gap:22px;font-size:.92rem;color:var(--muted)}
+.menu a:hover{color:var(--yellow)}
+.nav-cta{display:none}
+.burger{background:none;border:1px solid var(--line);color:var(--white);width:44px;height:44px;border-radius:10px;cursor:pointer;font-size:1.2rem}
+.drawer{display:none;flex-direction:column;gap:4px;padding:8px 18px 16px;border-top:1px solid var(--line);background:var(--ink)}
+.drawer.open{display:flex}
+.drawer a{padding:12px 4px;border-bottom:1px solid var(--line);color:var(--white)}
+@media(min-width:900px){
+  .menu{display:flex}.nav-cta{display:inline-flex}.burger{display:none}
+}
+
+/* hero */
+.hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:110px 0 70px;background:
+  linear-gradient(100deg,rgba(11,11,12,.96) 30%,rgba(11,11,12,.55) 70%,rgba(11,11,12,.8)),
+  repeating-linear-gradient(115deg,transparent 0 46px,rgba(214,22,28,.09) 46px 52px),
+  radial-gradient(ellipse at 80% 20%,rgba(255,198,0,.10),transparent 60%),
+  var(--black);overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--red))}
+.hero h1{font-size:clamp(2.1rem,7vw,3.9rem);margin:14px 0 16px}
+.hero h1 span{color:var(--yellow)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:560px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.tag{border:1px solid var(--line);background:rgba(255,255,255,.03);padding:8px 14px;border-radius:999px;font-size:.85rem;color:var(--muted)}
+.tag b{color:var(--white)}
+.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+.hero-logo{width:min(260px,70vw);margin:0 auto 26px;display:block}
+.stripe{height:3px;width:72px;background:var(--red);margin-bottom:14px}
+
+/* logo mark */
+.mark{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff3b40,var(--red-d) 70%);box-shadow:inset 0 0 0 6px #c9ccd2,inset 0 0 0 9px #666b74,0 18px 40px rgba(0,0,0,.6);display:grid;place-items:center;text-align:center}
+.mark-inner{transform:rotate(-8deg);font-weight:900;line-height:.95}
+.mark-inner .a{display:block;color:var(--yellow);font-size:clamp(1.6rem,6vw,2.2rem);text-shadow:0 3px 0 #000}
+.mark-inner .b{display:block;color:var(--white);font-size:.9rem;letter-spacing:4px;margin-top:4px}
+
+/* about */
+.about{background:var(--ink)}
+.about-grid{display:grid;gap:28px;align-items:start}
+.about-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.about-box p+p{margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.stat{background:var(--black);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.stat strong{display:block;font-size:1.05rem;color:var(--yellow)}
+.stat span{font-size:.82rem;color:var(--muted)}
+.photo-slot{aspect-ratio:16/10;border-radius:14px;border:1px dashed #3a3d45;display:grid;place-items:center;text-align:center;color:var(--muted);background:repeating-linear-gradient(45deg,#15161a 0 14px,#1a1b20 14px 28px);padding:20px;font-size:.9rem}
+@media(min-width:900px){.about-grid{grid-template-columns:1.1fr .9fr}}
+
+/* services */
+.services-head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.grid-services{display:grid;grid-template-columns:1fr;gap:14px}
+.svc{background:linear-gradient(180deg,var(--panel),#131417);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 14px 28px rgba(0,0,0,.45)}
+.svc-ico{flex:0 0 44px;height:44px;border-radius:10px;background:var(--metal);color:var(--black);display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.svc h3{font-size:1rem;margin-bottom:4px}
+.svc p{font-size:.88rem;color:var(--muted)}
+@media(min-width:600px){.grid-services{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid-services{grid-template-columns:1fr 1fr 1fr}}
+
+/* why */
+.why{background:linear-gradient(180deg,var(--black),#141417)}
+.why-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+.why-item{border-left:4px solid var(--red);background:var(--panel);padding:18px 18px 18px 20px;border-radius:0 12px 12px 0}
+.why-item h3{font-size:1.02rem;margin-bottom:4px}
+.why-item p{color:var(--muted);font-size:.92rem}
+@media(min-width:700px){.why-grid{grid-template-columns:1fr 1fr}}
+
+/* gallery */
+.gallery{background:var(--ink)}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.gal-grid .photo-slot{aspect-ratio:1}
+@media(min-width:900px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* booking */
+.booking{background:var(--black)}
+.book-wrap{display:grid;gap:26px}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-size:.88rem;color:var(--muted);font-weight:600}
+.field label em{color:var(--red);font-style:normal}
+input,select,textarea{width:100%;background:var(--black);border:1px solid #33363e;color:var(--white);border-radius:10px;padding:12px 14px;font:inherit;font-size:1rem;min-height:46px;transition:border-color .2s}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
+.err{color:#ff6b6b;font-size:.8rem;min-height:0}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:#ff6b6b}
+.two{display:grid;gap:14px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.notice{border-radius:10px;padding:12px 14px;font-size:.9rem;display:none}
+.notice.show{display:block}
+.notice.ok{background:rgba(255,198,0,.12);border:1px solid var(--yellow);color:var(--white)}
+.notice.warn{background:rgba(214,22,28,.12);border:1px solid var(--red);color:var(--white)}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.skel{background:linear-gradient(90deg,#1f2025,#2a2c33,#1f2025);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:8px;height:14px}
+@keyframes sh{to{background-position:-200% 0}}
+.book-info{display:grid;gap:14px}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.info-card h3{font-size:1rem;margin-bottom:6px;color:var(--yellow)}
+.info-card p{color:var(--muted);font-size:.92rem}
+.empty{color:var(--muted);font-size:.92rem;font-style:italic}
+@media(min-width:900px){.book-wrap{grid-template-columns:1.2fr .8fr;align-items:start}}
+
+/* contact footer */
+.contact{background:var(--ink);border-top:1px solid var(--line)}
+footer{background:#070708;border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:.85rem;color:var(--muted)}
+footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:space-between}
+@media(min-width:700px){footer .row{flex-direction:row;align-items:center}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* motion preference */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rise,.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#beranda" class="brand" aria-label="DIKJAYA MOTOR beranda">
+      <span class="badge-logo" aria-hidden="true">DIK<br>JAYA</span>
+      <span>DIKJAYA <span style="color:var(--yellow)">MOTOR</span></span>
+    </a>
+    <nav class="menu" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a href="#booking" class="btn btn-red nav-cta">Booking Servis</a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang">Tentang Kami</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kontak">Kontak</a>
+    <a href="#booking" class="btn btn-red" style="margin-top:10px;border:none;justify-content:center">Booking Servis</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="wrap">
+    <div class="mark rise d1" style="margin-bottom:26px" aria-hidden="true">
+      <div class="mark-inner"><span class="a">DIKJAYA<br>MOTOR!</span><span class="b">SERVIS</span></div>
+    </div>
+    <div class="stripe rise d1"></div>
+    <p class="eyebrow rise d1">Bengkel &amp; Perawatan Sepeda Motor</p>
+    <h1 class="rise d2">Solusi Perawatan dan Perbaikan <span>Motor Anda.</span></h1>
+    <p class="rise d3">Servis rutin, injeksi, karburator, kelistrikan, hingga CVT matic. Ditangani mekanik profesional dengan pengerjaan teliti dan harga yang bersahabat.</p>
+    <div class="hero-btns rise d4">
+      <a href="#booking" class="btn btn-red">Booking Servis</a>
+      <a href="#kontak" class="btn btn-ghost">Hubungi Kami</a>
+    </div>
+    <div class="hero-tags rise d4">
+      <span class="tag"><b>Teknisi</b> Profesional</span>
+      <span class="tag"><b>Proses</b> Cepat</span>
+      <span class="tag"><b>Harga</b> Terjangkau</span>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="eyebrow">Tentang Kami</p>
+      <h2>Profil <span class="metal">DIKJAYA MOTOR</span></h2>
+      <div class="about-box" style="margin-top:14px">
+        <p>DIKJAYA MOTOR adalah bengkel yang fokus pada perawatan dan perbaikan sepeda motor. Kami melayani servis rutin, perbaikan mesin, kelistrikan, hingga penggantian sparepart.</p>
+        <p>Setiap pekerjaan dikerjakan dengan teliti oleh mekanik profesional, menggunakan peralatan servis yang memadai.</p>
+        <div class="stats">
+          <div class="stat"><strong>Mekanik Profesional</strong><span>Pengerjaan oleh teknisi berpengalaman</span></div>
+          <div class="stat"><strong>Harga Bersahabat</strong><span>Biaya jelas sebelum pengerjaan</span></div>
+          <div class="stat"><strong>Peralatan Memadai</strong><span>Lengkap untuk servis motor</span></div>
+          <div class="stat"><strong>Pengerjaan Teliti</strong><span>Setiap detail diperiksa</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="photo-slot">Foto suasana bengkel akan ditampilkan di sini.<br>Dapat diatur melalui admin.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <p class="eyebrow">Layanan Bengkel</p>
+      <h2>Kami <span class="metal">Melayani</span></h2>
+      <p class="lead">Empat belas layanan untuk menjaga motor Anda tetap sehat dan aman dipakai.</p>
+    </div>
+    <div class="grid-services" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="why">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Keunggulan</p>
+      <h2>Kenapa Memilih <span class="metal">DIKJAYA MOTOR</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal"><h3>Mekanik Profesional</h3><p>Ditangani teknisi yang paham kebutuhan motor Anda.</p></div>
+      <div class="why-item reveal"><h3>Pelayanan Berkualitas</h3><p>Dari antrean hingga motor kembali, pelayanan dijaga konsisten.</p></div>
+      <div class="why-item reveal"><h3>Harga Bersahabat</h3><p>Servis berkualitas dengan biaya yang terjangkau.</p></div>
+      <div class="why-item reveal"><h3>Pengerjaan Teliti</h3><p>Setiap bagian diperiksa sebelum motor diserahkan.</p></div>
+      <div class="why-item reveal"><h3>Peralatan Servis Memadai</h3><p>Perlengkapan bengkel lengkap untuk berbagai jenis motor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="gallery" id="galeri">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Galeri</p>
+      <h2>Suasana <span class="metal">Bengkel</span></h2>
+      <p class="lead">Foto tempat, aktivitas mekanik, pengerjaan motor, dan peralatan bengkel.</p>
+    </div>
+    <div class="gal-grid" id="galGrid">
+      <div class="photo-slot reveal">Foto tempat bengkel</div>
+      <div class="photo-slot reveal">Aktivitas mekanik</div>
+      <div class="photo-slot reveal">Pengerjaan motor</div>
+      <div class="photo-slot reveal">Peralatan bengkel</div>
+    </div>
+    <p class="empty" style="margin-top:12px">Galeri dapat diubah melalui admin.</p>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="wrap book-wrap">
+    <div class="reveal">
+      <p class="eyebrow">Booking Servis</p>
+      <h2>Pesan <span class="metal">Jadwal Servis</span></h2>
+      <p class="lead" style="margin-bottom:18px">Isi formulir berikut. Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi.</p>
+      <form class="form" id="bookForm" novalidate>
+        <div class="two">
+          <div class="field" id="f-nama"><label for="nama">Nama pelanggan <em>*</em></label><input id="nama" name="nama" autocomplete="name" maxlength="80"><div class="err"></div></div>
+          <div class="field" id="f-wa"><label for="wa">Nomor WhatsApp <em>*</em></label><input id="wa" name="wa" inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="16"><div class="err"></div></div>
+        </div>
+        <div class="two">
+          <div class="field" id="f-motor"><label for="motor">Jenis motor <em>*</em></label><input id="motor" name="motor" placeholder="Contoh: Honda Beat 2019" maxlength="60"><div class="err"></div></div>
+          <div class="field" id="f-polisi"><label for="polisi">Nomor polisi <em>*</em></label><input id="polisi" name="polisi" placeholder="Contoh: B 1234 XYZ" maxlength="12" style="text-transform:uppercase"><div class="err"></div></div>
+        </div>
+        <div class="two">
+          <div class="field" id="f-layanan"><label for="layanan">Layanan yang dibutuhkan <em>*</em></label>
+            <select id="layanan" name="layanan"><option value="">Pilih layanan</option></select><div class="err"></div></div>
+          <div class="field" id="f-tanggal"><label for="tanggal">Tanggal booking <em>*</em></label><input id="tanggal" name="tanggal" type="date"><div class="err"></div></div>
+        </div>
+        <div class="field" id="f-keluhan"><label for="keluhan">Keluhan kendaraan</label><textarea id="keluhan" name="keluhan" maxlength="500" placeholder="Ceritakan kondisi motor Anda"></textarea><div class="err"></div></div>
+        <div class="notice" id="notice" role="status"></div>
+        <button class="btn btn-red" type="submit" id="submitBtn">Kirim Booking</button>
+      </form>
+    </div>
+    <aside class="book-info reveal">
+      <div class="info-card"><h3>Cara kerja booking</h3><p>Setelah formulir dikirim, booking masuk ke antrean dengan status <b>Menunggu</b> hingga dikonfirmasi bengkel.</p></div>
+      <div class="info-card"><h3>Status servis</h3><p>Menunggu, Dikonfirmasi, Dikerjakan, Selesai, atau Dibatalkan.</p></div>
+      <div class="info-card"><h3>Catatan</h3><p class="empty">Booking belum tersimpan ke database. Fitur ini aktif setelah backend Firebase dihubungkan.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- KONTAK & FOOTER -->
+<section class="contact" id="kontak">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Kontak</p>
+      <h2>Hubungi <span class="metal">Kami</span></h2>
+    </div>
+    <div class="book-info" style="margin-top:18px">
+      <div class="info-card reveal"><h3>Alamat</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
+      <div class="info-card reveal"><h3>WhatsApp</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
+      <div class="info-card reveal"><h3>Jam Operasional</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
+      <div class="info-card reveal"><h3>Google Maps</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
+      <div class="info-card reveal"><h3>Media Sosial</h3><p class="empty">Belum diisi. Diatur melalui admin.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span><b style="color:var(--white)">DIKJAYA MOTOR</b> &middot; Motor Sehat, Perjalanan Aman!</span>
+    <span>&copy; 2026 DIKJAYA MOTOR</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Layanan (dari brief)
+  var services = [
+    ["01","Servis Rutin dan Berkala","Perawatan berkala sesuai kebutuhan motor."],
+    ["02","Servis Injeksi (FI)","Pemeriksaan dan perbaikan sistem injeksi."],
+    ["03","Servis Karburator","Pembersihan dan penyetelan karburator."],
+    ["04","Tune Up Mesin","Penyetelan mesin agar performa kembali optimal."],
+    ["05","Perbaikan Kelistrikan","Pemeriksaan dan perbaikan kelistrikan motor."],
+    ["06","Perbaikan Starter dan Pengapian","Perbaikan sistem starter dan pengapian."],
+    ["07","Ganti Oli Mesin dan Gardan","Penggantian oli mesin dan gardan."],
+    ["08","Ganti Kampas Rem","Penggantian kampas rem untuk keamanan berkendara."],
+    ["09","Servis CVT Motor Matic","Perawatan dan perbaikan CVT motor matic."],
+    ["10","Ganti Ban dan Tambal Ban","Penggantian ban dan layanan tambal ban."],
+    ["11","Aki dan Sistem Pengisian","Pemeriksaan aki dan sistem pengisian."],
+    ["12","Penggantian Sparepart","Penggantian sparepart sesuai kebutuhan."],
+    ["13","Pemeriksaan dan Perbaikan Mesin","Pemeriksaan menyeluruh dan perbaikan mesin."],
+    ["14","Cuci Motor","Pencucian motor agar tetap bersih."]
+  ];
+  var grid = document.getElementById("svcGrid");
+  var sel = document.getElementById("layanan");
+  services.forEach(function(s){
+    var d = document.createElement("div");
+    d.className = "svc reveal";
+    var ico = document.createElement("div");
+    ico.className = "svc-ico"; ico.textContent = s[0];
+    var t = document.createElement("div");
+    var h = document.createElement("h3"); h.textContent = s[1];
+    var p = document.createElement("p"); p.textContent = s[2];
+    t.appendChild(h); t.appendChild(p);
+    d.appendChild(ico); d.appendChild(t);
+    grid.appendChild(d);
+    var o = document.createElement("option");
+    o.value = s[1]; o.textContent = s[1];
+    sel.appendChild(o);
+  });
+
+  // Menu mobile
+  var burger = document.getElementById("burger");
+  var drawer = document.getElementById("drawer");
+  burger.addEventListener("click", function(){
+    var open = drawer.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  drawer.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      drawer.classList.remove("open");
+      burger.setAttribute("aria-expanded","false");
+    });
+  });
+
+  // Navbar background on scroll
+  var nav = document.getElementById("nav");
+  window.addEventListener("scroll", function(){
+    nav.style.background = window.scrollY > 20 ? "rgba(11,11,12,.97)" : "rgba(11,11,12,.92)";
+  }, {passive:true});
+
+  // Reveal on scroll
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  // Validasi form booking
+  var form = document.getElementById("bookForm");
+  var notice = document.getElementById("notice");
+  var btn = document.getElementById("submitBtn");
+  var today = new Date(); today.setHours(0,0,0,0);
+  var dateInput = document.getElementById("tanggal");
+  dateInput.min = today.toISOString().slice(0,10);
+
+  function setErr(id, msg){
+    var f = document.getElementById(id);
+    f.classList.toggle("bad", !!msg);
+    f.querySelector(".err").textContent = msg || "";
+  }
+  function val(id){ return form.elements[id].value.trim(); }
+
+  function validate(){
+    var ok = true;
+    var nama = val("nama");
+    var wa = val("wa").replace(/[\s-]/g,"");
+    var motor = val("motor");
+    var polisi = val("polisi").toUpperCase();
+    var layanan = val("layanan");
+    var tanggal = val("tanggal");
+
+    if (nama.length < 3) { setErr("f-nama","Nama minimal 3 karakter."); ok=false; } else setErr("f-nama","");
+    if (!/^(\+?62|0)8[0-9]{7,12}$/.test(wa)) { setErr("f-wa","Masukkan nomor WhatsApp yang valid, contoh 08xxxxxxxxxx."); ok=false; } else setErr("f-wa","");
+    if (motor.length < 2) { setErr("f-motor","Isi jenis motor."); ok=false; } else setErr("f-motor","");
+    if (!/^[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{0,3}$/.test(polisi)) { setErr("f-polisi","Format nomor polisi tidak valid, contoh B 1234 XYZ."); ok=false; } else setErr("f-polisi","");
+    if (!layanan) { setErr("f-layanan","Pilih salah satu layanan."); ok=false; } else setErr("f-layanan","");
+    if (!tanggal) { setErr("f-tanggal","Pilih tanggal booking."); ok=false; }
+    else if (tanggal < dateInput.min) { setErr("f-tanggal","Tanggal tidak boleh di masa lalu."); ok=false; }
+    else setErr("f-tanggal","");
+    return ok;
+  }
+
+  ["nama","wa","motor","polisi","layanan","tanggal"].forEach(function(id){
+    form.elements[id].addEventListener("blur", validate);
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    notice.className = "notice";
+    notice.textContent = "";
+    if (!validate()) {
+      notice.className = "notice show warn";
+      notice.textContent = "Periksa kembali isian yang ditandai.";
+      return;
+    }
+    // Belum terhubung ke Firebase: data tidak dikirim ke database.
+    btn.disabled = true;
+    btn.textContent = "Memproses...";
+    setTimeout(function(){
+      btn.disabled = false;
+      btn.textContent = "Kirim Booking";
+      notice.className = "notice show warn";
+      notice.textContent = "Formulir sudah valid, tetapi booking belum bisa disimpan. Backend Firebase belum dihubungkan. Silakan hubungi bengkel langsung setelah nomor WhatsApp diisi melalui admin.";
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>
