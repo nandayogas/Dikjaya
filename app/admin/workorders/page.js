@@ -285,7 +285,7 @@ export default function AdminWorkOrders() {
             <article key={o.id} style={{ ...S.card, display: "grid", gap: 10, borderColor: isOpen ? "#d6161c" : "#2b2d33" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                 <strong>{o.nomor}</strong>
-                <span style={{ color: "#ffc600", fontSize: 13 }}>{o.status}</span>
+                <span style={{ color: "#e6e8ec", fontSize: 13 }}>{o.status}</span>
               </div>
               <div style={S.muted}>
                 {cust ? cust.nama : "Pelanggan tidak ditemukan"} &middot;{" "}
@@ -309,7 +309,7 @@ export default function AdminWorkOrders() {
                 {items.map((it) => (
                   <div key={it.uid} style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", fontSize: 14 }}>
                     <span>
-                      <span style={{ color: "#ffc600" }}>[{it.tipe}]</span> {it.nama}
+                      <span style={{ color: "#e6e8ec" }}>[{it.tipe}]</span> {it.nama}
                       {it.qty > 1 ? ` × ${it.qty}` : ""}
                       {it.tipe === "tambahan" && (it.disetujui ? " · disetujui" : " · BELUM disetujui")}
                     </span>

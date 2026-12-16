@@ -170,7 +170,7 @@ export default function AdminGallery() {
           <input value={form.urutan} onChange={(e) => setForm({ ...form, urutan: e.target.value.replace(/\D/g, "") })} inputMode="numeric" placeholder="Kosong = otomatis" maxLength={4} style={inputStyle} />
         </label>
         {formError && <p role="alert" style={{ margin: 0, color: "#ff6b6b", fontSize: 14 }}>{formError}</p>}
-        {notice && <p role="status" style={{ margin: 0, color: "#ffc600", fontSize: 14 }}>{notice}</p>}
+        {notice && <p role="status" style={{ margin: 0, color: "#e6e8ec", fontSize: 14 }}>{notice}</p>}
         <button type="submit" disabled={busy} style={{ ...primaryBtn, justifySelf: "start" }}>{busy ? "Mengunggah..." : "Unggah foto"}</button>
       </form>
 

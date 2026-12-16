@@ -336,7 +336,7 @@ export default function AdminPackages() {
           <article key={p.id} style={{ ...S.card, display: "grid", gap: 6, opacity: p.aktif ? 1 : 0.55 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
               <strong>{p.nama}</strong>
-              <span style={{ color: p.aktif ? "#ffc600" : "#b9bcc4", fontSize: 13 }}>{p.aktif ? "Aktif" : "Nonaktif"}</span>
+              <span style={{ color: p.aktif ? "#e6e8ec" : "#b9bcc4", fontSize: 13 }}>{p.aktif ? "Aktif" : "Nonaktif"}</span>
             </div>
             {p.deskripsi && <div style={S.muted}>{p.deskripsi}</div>}
             <div style={{ color: "#fff", fontSize: 15, fontWeight: 700 }}>{rupiah(p.hargaDasar)}</div>

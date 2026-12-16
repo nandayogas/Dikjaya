@@ -279,7 +279,7 @@ export default function AdminCustomers() {
             <article key={c.id} style={{ ...S.card, display: "grid", gap: 6, borderColor: isOpen ? "#d6161c" : "#2b2d33" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                 <strong>{c.nama}</strong>
-                <span style={{ color: "#ffc600", fontSize: 13 }}>{count} kendaraan</span>
+                <span style={{ color: "#e6e8ec", fontSize: 13 }}>{count} kendaraan</span>
               </div>
               <div style={S.muted}>WhatsApp: {c.wa}</div>
               {c.alamat && <div style={S.muted}>Alamat: {c.alamat}</div>}

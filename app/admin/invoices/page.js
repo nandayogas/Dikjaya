@@ -97,7 +97,7 @@ export default function AdminInvoices() {
           <article key={i.id} style={{ ...S.card, display: "grid", gap: 6, borderColor: openId === i.id ? "#d6161c" : "#2b2d33" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
               <strong>{i.nomor}</strong>
-              <span style={{ color: "#ffc600", fontSize: 13 }}>{i.status}</span>
+              <span style={{ color: "#e6e8ec", fontSize: 13 }}>{i.status}</span>
             </div>
             <div style={S.muted}>
               {i.customer?.nama} &middot; {i.vehicle?.plat} &middot; WO {i.workOrderNomor}

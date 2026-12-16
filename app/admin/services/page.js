@@ -171,7 +171,7 @@ export default function AdminServices() {
           </label>
         </div>
         {formError && <p role="alert" style={{ margin: 0, color: "#ff6b6b", fontSize: 14 }}>{formError}</p>}
-        {notice && <p role="status" style={{ margin: 0, color: "#ffc600", fontSize: 14 }}>{notice}</p>}
+        {notice && <p role="status" style={{ margin: 0, color: "#e6e8ec", fontSize: 14 }}>{notice}</p>}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <button type="submit" disabled={busy} style={primaryBtn}>{busy ? "Menyimpan..." : form.id ? "Simpan perubahan" : "Tambah layanan"}</button>
           {form.id && <button type="button" onClick={() => setForm(EMPTY)} style={ghostBtn}>Batal</button>}
@@ -192,7 +192,7 @@ export default function AdminServices() {
           <article key={s.id} style={{ background: "#1c1d21", border: "1px solid #2b2d33", borderRadius: 14, padding: 14, display: "grid", gap: 6, opacity: s.aktif ? 1 : 0.55 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
               <strong>{s.nama}</strong>
-              <span style={{ color: s.aktif ? "#ffc600" : "#b9bcc4", fontSize: 13 }}>{s.aktif ? "Aktif" : "Nonaktif"}</span>
+              <span style={{ color: s.aktif ? "#e6e8ec" : "#b9bcc4", fontSize: 13 }}>{s.aktif ? "Aktif" : "Nonaktif"}</span>
             </div>
             {s.deskripsi && <div style={{ color: "#b9bcc4", fontSize: 14 }}>{s.deskripsi}</div>}
             <div style={{ color: "#b9bcc4", fontSize: 13 }}>Harga: {s.harga || "belum diisi"} &middot; Urutan: {s.urutan}</div>

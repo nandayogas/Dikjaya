@@ -197,4 +197,4 @@ const primaryBtn = { background: "#d6161c", color: "#fff", border: 0, borderRadi
 const ghostBtn = { background: "transparent", border: "1px solid #6b707a", color: "#fff", borderRadius: 10, padding: "10px 16px", fontWeight: 700, cursor: "pointer", minHeight: 40 };
 const linkBtn = { ...ghostBtn, textDecoration: "none", display: "inline-flex", alignItems: "center" };
 const errText = { margin: 0, color: "#ff6b6b", fontSize: 14 };
-const okText = { margin: 0, color: "#ffc600", fontSize: 14 };
+const okText = { margin: 0, color: "#e6e8ec", fontSize: 14 };

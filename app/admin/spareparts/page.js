@@ -196,8 +196,8 @@ export default function AdminSpareparts() {
       <AdminHeader title="Sparepart & Stok" current="/admin/spareparts" />
 
       {menipis.length > 0 && (
-        <div style={{ ...S.card, borderColor: "#ffc600" }}>
-          <strong style={{ color: "#ffc600" }}>Stok menipis ({menipis.length})</strong>
+        <div style={{ ...S.card, borderColor: "#e6e8ec" }}>
+          <strong style={{ color: "#e6e8ec" }}>Stok menipis ({menipis.length})</strong>
           <div style={{ ...S.muted, marginTop: 6 }}>
             {menipis.map((p) => `${p.nama} (sisa ${p.stok} ${p.satuan || ""})`).join(" · ")}
           </div>
@@ -295,7 +295,7 @@ export default function AdminSpareparts() {
             <article key={p.id} style={{ ...S.card, display: "grid", gap: 6, opacity: p.aktif ? 1 : 0.55 }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
                 <strong>{p.nama}</strong>
-                <span style={{ color: low ? "#ff6b6b" : "#ffc600", fontSize: 13 }}>
+                <span style={{ color: low ? "#ff6b6b" : "#e6e8ec", fontSize: 13 }}>
                   Stok {p.stok} {p.satuan} {low ? "· menipis" : ""}
                 </span>
               </div>

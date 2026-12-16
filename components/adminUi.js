@@ -27,7 +27,7 @@ export const S = {
   activeLink: { background: "#d6161c", borderColor: "#d6161c" },
   hint: { margin: 0, color: "#b9bcc4", fontSize: 13 },
   error: { margin: 0, color: "#ff6b6b", fontSize: 14 },
-  notice: { margin: 0, color: "#ffc600", fontSize: 14 },
+  notice: { margin: 0, color: "#7ee787", fontSize: 14 },
   muted: { color: "#b9bcc4", fontSize: 14 },
 };
 

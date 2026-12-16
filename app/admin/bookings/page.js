@@ -98,7 +98,7 @@ export default function AdminBookings() {
         <Stat label="Booking hari ini" value={todayCount} />
       </section>
 
-      {notice && <p role="status" style={{ color: "#ffc600", fontSize: 14 }}>{notice}</p>}
+      {notice && <p role="status" style={{ color: "#e6e8ec", fontSize: 14 }}>{notice}</p>}
       {loadError && <p role="alert" style={{ color: "#ff6b6b" }}>{loadError}</p>}
 
       {bookings.length === 0 && !loadError && (
@@ -110,7 +110,7 @@ export default function AdminBookings() {
           <article key={b.id} style={{ background: "#1c1d21", border: "1px solid #2b2d33", borderRadius: 14, padding: 16, display: "grid", gap: 8 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
               <strong style={{ fontSize: 16 }}>{b.nama}</strong>
-              <span style={{ color: "#ffc600", fontSize: 14 }}>{b.tanggal}</span>
+              <span style={{ color: "#e6e8ec", fontSize: 14 }}>{b.tanggal}</span>
             </div>
             <div style={{ color: "#b9bcc4", fontSize: 14, lineHeight: 1.6 }}>
               <div>WhatsApp: {b.wa}</div>
@@ -143,7 +143,7 @@ function Stat({ label, value }) {
   return (
     <div style={{ background: "#1c1d21", border: "1px solid #2b2d33", borderRadius: 12, padding: 14 }}>
       <div style={{ color: "#b9bcc4", fontSize: 13 }}>{label}</div>
-      <div style={{ fontSize: 26, fontWeight: 800, color: "#ffc600" }}>{value}</div>
+      <div style={{ fontSize: 26, fontWeight: 800, color: "#e6e8ec" }}>{value}</div>
     </div>
   );
 }
