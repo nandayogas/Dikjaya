@@ -563,7 +563,7 @@ async function loadGallery() {
     }
     items.forEach(function (it) {
       var img = document.createElement("img");
-      img.src = it.url;
+      img.src = it.dataUrl;
       img.alt = it.keterangan || "Foto bengkel";
       img.loading = "lazy";
       img.style.cssText = "width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #2b2d33;display:block";

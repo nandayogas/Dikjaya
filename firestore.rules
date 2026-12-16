@@ -47,7 +47,11 @@ service cloud.firestore {
     // Galeri: pengunjung hanya melihat foto yang aktif. Admin mengelola semuanya.
     match /gallery/{photoId} {
       allow read: if resource.data.aktif == true || isAdmin();
-      allow create, update, delete: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.dataUrl is string
+        && request.resource.data.dataUrl.size() < 900000
+        && request.resource.data.dataUrl.matches('^data:image/jpeg;base64,.*');
+      allow update, delete: if isAdmin();
     }
 
     match /{document=**} {
