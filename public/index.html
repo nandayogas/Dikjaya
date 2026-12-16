@@ -268,6 +268,17 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
   .hero .wrap{width:100%;padding:0 18px}
   .hero-banner{width:100%;max-width:none;height:auto;margin:0 0 22px}
 }
+
+/* ===== lightbox galeri ===== */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+#lightbox.open{display:flex}
+.lb-img{max-width:92vw;max-height:82vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);object-fit:contain}
+.lb-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #3a3d45;background:#1c1d21;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #3a3d45;background:rgba(28,29,33,.85);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lb-prev{left:12px}
+.lb-next{right:12px}
+.lb-cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#d6d8dd;font-size:.92rem;padding:0 18px}
+#galGrid img:hover{transform:scale(1.02);border-color:var(--red)!important}
 </style>
 </head>
 <body>
@@ -486,6 +497,14 @@ h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif}
     </div>
   </div>
 </section>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri">
+  <button class="lb-close" aria-label="Tutup">&times;</button>
+  <button class="lb-nav lb-prev" aria-label="Sebelumnya">&#8249;</button>
+  <img class="lb-img" alt="">
+  <button class="lb-nav lb-next" aria-label="Berikutnya">&#8250;</button>
+  <p class="lb-cap"></p>
+</div>
 
 <footer>
   <div class="wrap row">
@@ -902,6 +921,54 @@ async function loadPackages() {
 }
 loadPackages();
 
+var lbList = [];
+var lbIndex = 0;
+
+function lbShow() {
+  var lb = document.getElementById("lightbox");
+  var it = lbList[lbIndex];
+  lb.querySelector(".lb-img").src = it.dataUrl;
+  lb.querySelector(".lb-img").alt = it.keterangan || "Foto bengkel";
+  lb.querySelector(".lb-cap").textContent = it.keterangan || "";
+  var banyak = lbList.length > 1;
+  lb.querySelector(".lb-prev").style.display = banyak ? "" : "none";
+  lb.querySelector(".lb-next").style.display = banyak ? "" : "none";
+}
+
+function lbOpen(list, i) {
+  lbList = list;
+  lbIndex = i;
+  lbShow();
+  document.getElementById("lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function lbClose() {
+  document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function lbStep(d) {
+  lbIndex = (lbIndex + d + lbList.length) % lbList.length;
+  lbShow();
+}
+
+(function lbSetup() {
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb || e.target.classList.contains("lb-close")) lbClose();
+  });
+  lb.querySelector(".lb-prev").addEventListener("click", function (e) { e.stopPropagation(); lbStep(-1); });
+  lb.querySelector(".lb-next").addEventListener("click", function (e) { e.stopPropagation(); lbStep(1); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") lbClose();
+    if (e.key === "ArrowLeft") lbStep(-1);
+    if (e.key === "ArrowRight") lbStep(1);
+  });
+})();
+
 async function loadGallery() {
   var grid = document.getElementById("galGrid");
   try {
@@ -914,12 +981,16 @@ async function loadGallery() {
       grid.innerHTML = '<p class="empty">Foto bengkel akan segera ditampilkan.</p>';
       return;
     }
-    items.forEach(function (it) {
+    items.forEach(function (it, idx) {
       var img = document.createElement("img");
       img.src = it.dataUrl;
       img.alt = it.keterangan || "Foto bengkel";
       img.loading = "lazy";
-      img.style.cssText = "width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #2b2d33;display:block";
+      img.style.cssText = "width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #2b2d33;display:block;cursor:zoom-in;transition:transform .25s ease,border-color .25s ease";
+      img.setAttribute("role", "button");
+      img.setAttribute("tabindex", "0");
+      img.addEventListener("click", function () { lbOpen(items, idx); });
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter") lbOpen(items, idx); });
       grid.appendChild(img);
     });
   } catch (err) {
