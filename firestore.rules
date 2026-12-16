@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validBooking(d) {
+      return d.keys().hasOnly(['nama', 'wa', 'motor', 'polisi', 'layanan', 'tanggal', 'keluhan', 'status', 'createdAt'])
+        && d.nama is string && d.nama.size() >= 3 && d.nama.size() <= 80
+        && d.wa is string && d.wa.matches('^(\\+?62|0)8[0-9]{7,12}$')
+        && d.motor is string && d.motor.size() >= 2 && d.motor.size() <= 60
+        && d.polisi is string && d.polisi.size() >= 4 && d.polisi.size() <= 12
+        && d.layanan is string && d.layanan.size() > 0 && d.layanan.size() <= 80
+        && d.tanggal is string && d.tanggal.size() == 10
+        && d.keluhan is string && d.keluhan.size() <= 500
+        && d.status == 'Menunggu'
+        && d.createdAt == request.time;
+    }
+
+    // Data admin: hanya bisa dibaca oleh admin itu sendiri, tidak bisa diubah dari client.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Booking: pengunjung hanya boleh membuat booking yang valid.
+    // Hanya admin yang bisa membaca, mengubah status, dan menghapus.
+    match /bookings/{bookingId} {
+      allow create: if validBooking(request.resource.data);
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.status in ['Menunggu', 'Dikonfirmasi', 'Dikerjakan', 'Selesai', 'Dibatalkan']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin();
+    }
+
+    // Semua koleksi lain ditutup dulu. Akan dibuka bertahap saat fitur layanan dan galeri dibuat.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

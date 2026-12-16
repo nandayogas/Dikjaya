@@ -1,0 +1,27 @@
+# DIKJAYA MOTOR - Admin Dashboard (tahap 1)
+
+Tahap ini berisi login admin, daftar booking, ubah status, dan hapus booking.
+Layanan, galeri, dan pengaturan konten menyusul di tahap berikutnya.
+
+## Setup Firebase (sekali saja)
+1. Buka console.firebase.google.com, buat project baru, misalnya `dikjaya-motor`.
+2. Authentication: aktifkan **Email/Password**, lalu tambahkan user admin.
+3. Firestore Database: buat database, pilih mode production.
+4. Salin config web app (Project settings → Your apps) ke file `.env.local` berdasarkan `.env.example`.
+5. Buat dokumen admin: di Firestore, koleksi `admins`, dokumen ID = UID user admin (dari tab Authentication). Isi satu field apa saja, misalnya `nama: "Admin"`.
+6. Deploy rules: `firebase deploy --only firestore:rules,storage` (pakai Firebase CLI).
+
+## Menjalankan
+```
+npm install
+npm run dev
+```
+Buka http://localhost:3000/admin/login.
+
+## Deploy
+Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy.
+
+## Catatan
+- Rules Firestore tidak membuka seluruh database. Pengunjung hanya bisa membuat booking yang valid.
+- Halaman landing publik (`index.html`) belum terhubung ke Firestore. Itu dikerjakan setelah admin ini diuji.
+- Kode ini belum diuji di lingkungan Anda. Jalankan `npm run build` dan kirim errornya jika ada.
