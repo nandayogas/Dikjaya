@@ -9,6 +9,22 @@ import { AdminHeader, Centered, S } from "@/components/adminUi";
 
 const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
+// Data bengkel bawaan (sama dengan landing). Dipakai kalau kolomnya di Pengaturan belum diisi.
+const SHOP_DEFAULT = {
+  alamat: "Bengkel DIKJAYA MOTOR, RT.5/RW.3 Menggungan, Soropadan, Tawangsari, Kec. Pengasih, Kab. Kulon Progo, DI Yogyakarta 55652",
+  whatsapp: "6285877678180",
+  jam: "Senin sampai Minggu, 08.00 sampai 17.00. Jumat libur.",
+};
+
+// Pengaturan di Firestore menimpa bawaan, tapi hanya untuk kolom yang terisi.
+function mergeShop(data) {
+  const out = { ...SHOP_DEFAULT };
+  Object.keys(SHOP_DEFAULT).forEach((k) => {
+    if (data && data[k]) out[k] = data[k];
+  });
+  return out;
+}
+
 // Ukuran cetak. Struk thermal memakai lebar kertas, A4 memakai ukuran penuh.
 const FORMAT = {
   "58": { label: "Struk 58mm", width: "58mm", page: "58mm auto", margin: "2mm" },
@@ -39,7 +55,7 @@ export default function AdminInvoices() {
   const router = useRouter();
   const state = useAdmin();
   const [invoices, setInvoices] = useState([]);
-  const [shop, setShop] = useState(null);
+  const [shop, setShop] = useState(SHOP_DEFAULT);
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [search, setSearch] = useState("");
@@ -62,8 +78,8 @@ export default function AdminInvoices() {
       () => setLoadError("Gagal memuat invoice. Coba muat ulang halaman.")
     );
     getDoc(doc(db, "website_settings", "landing"))
-      .then((s) => setShop(s.exists() ? s.data() : null))
-      .catch(() => {});
+      .then((s) => setShop(mergeShop(s.exists() ? s.data() : null)))
+      .catch(() => setShop(mergeShop(null)));
     return () => unsub();
   }, [state]);
 
