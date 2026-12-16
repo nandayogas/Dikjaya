@@ -53,8 +53,12 @@ Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy
 - Nomor work order masih acak, belum berurutan. Penomoran berurutan dibuat di Tahap D lewat counter di Worker.
 - Invoice dan total final (Tahap D).
 
-## Tahap G (tampilan admin)
-- `components/AdminShell.js`: sidebar dengan grup menu (Utama, Servis, Katalog, Konten). Di desktop bisa diciutkan dengan tombol « dan pilihannya diingat di browser. Di HP, menu muncul sebagai drawer lewat tombol ☰.
-- `app/admin/layout.js`: membungkus semua halaman admin dengan sidebar, kecuali halaman login.
-- `components/adminUi.js`: header hanya berisi judul. Menu dan Logout dipindah ke sidebar.
-- Halaman lama (Booking, Layanan, Galeri, Pengaturan) masih punya menu sendiri di bagian atas. Itu bisa dirapikan terpisah.
+## Tahap H (landing immersive)
+- Font Montserrat untuk judul dan Inter untuk teks.
+- Hero layar penuh dengan latar merah berpendar, garis grid, dan kilatan yang bergerak pelan.
+- Banner hero bergerak paralaks saat di-scroll. Judul dan tombol masuk berurutan saat halaman dibuka.
+- Ticker merah berjalan di bawah hero.
+- Kartu layanan, paket, keunggulan, dan info masuk dengan animasi saat terlihat. Kartu yang dibuat dari Firestore ikut dianimasikan.
+- Di perangkat dengan mouse, kartu miring dan memantulkan cahaya mengikuti kursor.
+- GSAP 3.12.5 dan ScrollTrigger dimuat dari cdnjs. Kalau gagal dimuat, halaman tetap jalan tanpa animasi.
+- Animasi dimatikan otomatis kalau perangkat meminta "kurangi gerakan".
