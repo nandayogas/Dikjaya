@@ -52,3 +52,11 @@ Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy
 - Pengurangan stok saat invoice dibuat (Tahap D).
 - Nomor work order masih acak, belum berurutan. Penomoran berurutan dibuat di Tahap D lewat counter di Worker.
 - Invoice dan total final (Tahap D).
+
+## Tahap D (invoice, pembayaran, cetak)
+- Worker `POST /invoices/finalize`: menghitung ulang semua harga dari database, memeriksa stok (tidak boleh minus), mengurangi stok, membuat invoice dengan nomor berurutan (`INV-YYYY-000001`), mencatat pembayaran, dan menutup work order (status Lunas). Semuanya dalam satu transaksi Firestore dan dicoba ulang kalau ada konflik.
+- Work order yang sudah Lunas tidak bisa dibayar dua kali.
+- Pekerjaan tambahan yang belum disetujui pelanggan menghentikan finalisasi.
+- Halaman `/admin/invoices`: daftar invoice dan cetak 58mm, 80mm, atau A4 lewat dialog cetak browser (bisa juga simpan sebagai PDF).
+- Snapshot invoice tersimpan lengkap (pelanggan, kendaraan, item, harga). Harga paket atau sparepart yang berubah tidak mengubah invoice lama.
+- Belum ada: pembayaran cicilan (hanya lunas penuh), unduh CSV riwayat transaksi, dan penomoran per tahun.

@@ -10,6 +10,8 @@ import { db } from "@/lib/firebase";
 import { useAdmin } from "@/lib/useAdmin";
 import { STATUS_WO, STATUS_WO_TERKUNCI, buatNomorWO, hitungTotal } from "@/lib/workOrder";
 import { AdminHeader, Centered, S } from "@/components/adminUi";
+import { callWorker } from "@/lib/workerClient";
+import { METODE_BAYAR, STATUS_SIAP_INVOICE } from "@/lib/invoice";
 
 const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 const idItem = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -34,6 +36,10 @@ export default function AdminWorkOrders() {
   const [openId, setOpenId] = useState(null);
   const [draft, setDraft] = useState(EMPTY_DRAFT);
   const [draftError, setDraftError] = useState("");
+  const [finalId, setFinalId] = useState(null);
+  const [finalForm, setFinalForm] = useState({ diskon: "0", metode: "Tunai", dibayar: "", mekanik: "", advisor: "", garansi: "" });
+  const [finalError, setFinalError] = useState("");
+  const [finalBusy, setFinalBusy] = useState(false);
 
   useEffect(() => {
     if (state === "anon") router.replace("/admin/login");
@@ -192,6 +198,39 @@ export default function AdminWorkOrders() {
     saveItems(o, (o.items || []).filter((it) => it.uid !== uid));
   }
 
+  // Server menghitung ulang semua harga. Angka di sini hanya untuk pengisian form.
+  async function finalize(o, total) {
+    setFinalError("");
+    const diskon = Number(finalForm.diskon || 0);
+    const dibayar = Number(finalForm.dibayar || 0);
+    if (!Number.isInteger(diskon) || diskon < 0) return setFinalError("Diskon harus angka bulat, 0 atau lebih.");
+    if (diskon > total.disetujui) return setFinalError("Diskon lebih besar dari subtotal.");
+    if (!Number.isInteger(dibayar) || dibayar < 0) return setFinalError("Jumlah bayar harus angka bulat.");
+    if (dibayar < total.disetujui - diskon) return setFinalError("Pembayaran belum cukup untuk melunasi total.");
+    if (!window.confirm(`Buat invoice untuk ${o.nomor}? Stok sparepart akan dikurangi dan work order ditutup.`)) return;
+
+    setFinalBusy(true);
+    try {
+      const res = await callWorker("/invoices/finalize", {
+        workOrderId: o.nomor,
+        diskon,
+        dibayar,
+        metode: finalForm.metode,
+        mekanik: finalForm.mekanik.trim(),
+        advisor: finalForm.advisor.trim(),
+        garansi: finalForm.garansi.trim(),
+      });
+      setNotice(res.alreadyFinal
+        ? `Work order ini sudah punya invoice ${res.invoiceId}.`
+        : `Invoice ${res.invoiceId} dibuat. Lihat di menu Invoice untuk mencetak.`);
+      setFinalId(null);
+    } catch (err) {
+      setFinalError(err.message);
+    } finally {
+      setFinalBusy(false);
+    }
+  }
+
   if (state === "checking") return <Centered>Memeriksa akses...</Centered>;
   if (state === "denied") return <Centered>Akun ini tidak punya akses admin.</Centered>;
   if (state === "anon") return <Centered>Mengalihkan ke halaman login...</Centered>;
@@ -283,6 +322,63 @@ export default function AdminWorkOrders() {
                 </div>
                 <div style={S.hint}>Angka ini perkiraan. Total invoice dihitung ulang di server saat finalisasi.</div>
               </div>
+
+              {STATUS_SIAP_INVOICE.includes(o.status) && !terkunci && (
+                finalId === o.id ? (
+                  <div style={{ display: "grid", gap: 10, borderTop: "1px solid #2b2d33", paddingTop: 10 }}>
+                    <strong style={{ fontSize: 14 }}>Invoice & pembayaran</strong>
+                    {total.belumDisetujui > 0 && (
+                      <p role="alert" style={S.error}>Ada pekerjaan tambahan yang belum disetujui pelanggan. Selesaikan dulu.</p>
+                    )}
+                    <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))" }}>
+                      <label style={S.label}>
+                        Diskon (Rp)
+                        <input inputMode="numeric" value={finalForm.diskon} onChange={(e) => setFinalForm({ ...finalForm, diskon: e.target.value.replace(/\D/g, "") })} style={S.input} />
+                      </label>
+                      <label style={S.label}>
+                        Metode bayar
+                        <select value={finalForm.metode} onChange={(e) => setFinalForm({ ...finalForm, metode: e.target.value })} style={S.input}>
+                          {METODE_BAYAR.map((m) => <option key={m} value={m}>{m}</option>)}
+                        </select>
+                      </label>
+                      <label style={S.label}>
+                        Dibayar (Rp)
+                        <input inputMode="numeric" value={finalForm.dibayar} onChange={(e) => setFinalForm({ ...finalForm, dibayar: e.target.value.replace(/\D/g, "") })} style={S.input} />
+                      </label>
+                      <label style={S.label}>
+                        Mekanik
+                        <input value={finalForm.mekanik} maxLength={60} onChange={(e) => setFinalForm({ ...finalForm, mekanik: e.target.value })} style={S.input} />
+                      </label>
+                      <label style={S.label}>
+                        Service advisor
+                        <input value={finalForm.advisor} maxLength={60} onChange={(e) => setFinalForm({ ...finalForm, advisor: e.target.value })} style={S.input} />
+                      </label>
+                    </div>
+                    <label style={S.label}>
+                      Garansi (opsional)
+                      <input value={finalForm.garansi} maxLength={300} placeholder="Contoh: garansi jasa 7 hari" onChange={(e) => setFinalForm({ ...finalForm, garansi: e.target.value })} style={S.input} />
+                    </label>
+                    {finalError && <p role="alert" style={S.error}>{finalError}</p>}
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      <button onClick={() => finalize(o, total)} disabled={finalBusy || total.belumDisetujui > 0} style={S.primaryBtn}>
+                        {finalBusy ? "Memproses..." : "Buat invoice & lunasi"}
+                      </button>
+                      <button onClick={() => setFinalId(null)} style={S.ghostBtn}>Batal</button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setFinalId(o.id);
+                      setFinalError("");
+                      setFinalForm({ diskon: "0", metode: "Tunai", dibayar: String(total.disetujui), mekanik: "", advisor: "", garansi: "" });
+                    }}
+                    style={{ ...S.primaryBtn, justifySelf: "start" }}
+                  >
+                    Buat invoice
+                  </button>
+                )
+              )}
 
               {isOpen && (
                 <div style={{ display: "grid", gap: 12, borderTop: "1px solid #2b2d33", paddingTop: 12 }}>
