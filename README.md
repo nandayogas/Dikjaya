@@ -53,8 +53,8 @@ Import repo ke Vercel, isi environment variable dari `.env.example`, lalu deploy
 - Nomor work order masih acak, belum berurutan. Penomoran berurutan dibuat di Tahap D lewat counter di Worker.
 - Invoice dan total final (Tahap D).
 
-## Tahap E (dashboard)
-- `app/admin/dashboard/`: 8 statistik (total pelanggan, total kendaraan, booking hari ini, sedang diservis, servis selesai, omzet harian, omzet bulanan, belum dibayar), daftar booking hari ini, work order yang berjalan, dan invoice terbaru.
-- Tanggal dihitung dalam zona waktu WIB (Asia/Jakarta).
-- Login sekarang langsung masuk ke dashboard.
-- Belum termasuk: landing publik dari Firestore, animasi, dan tampilan admin dengan sidebar.
+## Tahap F (landing dari Firestore)
+- `public/index.html`: bagian baru "Paket Servis" membaca `servicePackages` yang aktif, lengkap dengan filter Semua, Matic, Bebek, Sport, harga, estimasi, dan isi pekerjaan.
+- Dropdown layanan di form booking sekarang berisi nama paket aktif. Kalau belum ada paket, dipakai layanan lama (`services`).
+- Perubahan di admin (harga, aktif/nonaktif, isi pekerjaan) langsung terlihat setelah halaman di-refresh.
+- Animasi scroll yang sudah ada tetap dipakai. GSAP belum ditambahkan.

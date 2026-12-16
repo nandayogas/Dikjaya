@@ -103,6 +103,23 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px}
 @media(min-width:600px){.grid-services{grid-template-columns:1fr 1fr}}
 @media(min-width:960px){.grid-services{grid-template-columns:1fr 1fr 1fr}}
 
+/* paket */
+.pkg-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pkg-chip{background:transparent;border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.88rem;min-height:38px}
+.pkg-chip.on{background:var(--red);border-color:var(--red)}
+.grid-pkg{display:grid;grid-template-columns:1fr;gap:14px}
+.pkg-card{background:linear-gradient(180deg,var(--panel),#131417);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.pkg-card:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 14px 28px rgba(0,0,0,.45)}
+.pkg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pkg-card h3{font-size:1.05rem}
+.pkg-tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--metal);color:var(--metal);border-radius:999px;padding:3px 9px}
+.pkg-desc{font-size:.9rem;color:var(--muted)}
+.pkg-price{font-size:1.5rem;font-weight:900;color:var(--yellow)}
+.pkg-sub{font-size:.8rem;color:var(--muted)}
+.pkg-list{margin:6px 0 0;padding-left:18px;color:#d6d8dd;font-size:.9rem;display:grid;gap:4px}
+@media(min-width:600px){.grid-pkg{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid-pkg{grid-template-columns:1fr 1fr 1fr}}
+
 /* why */
 .why{background:linear-gradient(180deg,var(--black),#141417)}
 .why-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
@@ -245,6 +262,19 @@ html.js .reveal.in{opacity:1;transform:none}
       <p class="lead">Empat belas layanan untuk menjaga motor Anda tetap sehat dan aman dipakai.</p>
     </div>
     <div class="grid-services" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- PAKET -->
+<section id="paket">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <p class="eyebrow">Paket Servis</p>
+      <h2>Harga <span class="metal">Jelas</span></h2>
+      <p class="lead">Harga jasa paket di bawah. Sparepart yang dipakai dihitung terpisah dan tercantum di invoice.</p>
+    </div>
+    <div class="pkg-chips" id="pkgChips"></div>
+    <div class="grid-pkg" id="pkgGrid"><p class="empty">Memuat paket...</p></div>
   </div>
 </section>
 
@@ -507,12 +537,13 @@ async function loadServices() {
     var items = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
     items.sort(function (a, b) { return (a.urutan || 0) - (b.urutan || 0); });
     grid.innerHTML = "";
-    sel.length = 1;
+    window.__services = items.map(function (x) { return x.nama; });
     if (!items.length) {
       var none = document.createElement("p");
       none.className = "empty";
       none.textContent = "Daftar layanan sedang disiapkan.";
       grid.appendChild(none);
+      fillLayanan();
       return;
     }
     items.forEach(function (s, i) {
@@ -540,11 +571,8 @@ async function loadServices() {
       card.appendChild(body);
       grid.appendChild(card);
 
-      var o = document.createElement("option");
-      o.value = s.nama;
-      o.textContent = s.nama;
-      sel.appendChild(o);
     });
+    fillLayanan();
   } catch (err) {
     console.error("Gagal memuat layanan:", err);
     grid.innerHTML = "";
@@ -555,6 +583,122 @@ async function loadServices() {
   }
 }
 loadServices();
+
+// Dropdown booking: pakai paket aktif. Kalau belum ada paket, pakai layanan lama.
+function fillLayanan() {
+  var sel = document.getElementById("layananSelect");
+  if (!sel) return;
+  var names = (window.__packages && window.__packages.length) ? window.__packages : (window.__services || []);
+  sel.length = 1;
+  names.forEach(function (n) {
+    var o = document.createElement("option");
+    o.value = n;
+    o.textContent = n;
+    sel.appendChild(o);
+  });
+}
+
+var pkgItems = [];
+var pkgKategori = "Semua";
+
+function rupiahTxt(n) {
+  return "Mulai Rp " + Number(n || 0).toLocaleString("id-ID");
+}
+
+function renderPackages(kat) {
+  var grid = document.getElementById("pkgGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  var list = pkgItems.filter(function (p) {
+    return kat === "Semua" || p.kategori === "Semua" || p.kategori === kat;
+  });
+  if (!list.length) {
+    grid.innerHTML = '<p class="empty">Belum ada paket untuk kategori ini.</p>';
+    return;
+  }
+  list.forEach(function (p) {
+    var card = document.createElement("article");
+    card.className = "pkg-card";
+
+    var top = document.createElement("div");
+    top.className = "pkg-top";
+    var h = document.createElement("h3");
+    h.textContent = p.nama;
+    var tag = document.createElement("span");
+    tag.className = "pkg-tag";
+    tag.textContent = p.kategori === "Semua" ? "Semua motor" : p.kategori;
+    top.appendChild(h);
+    top.appendChild(tag);
+
+    var desc = document.createElement("p");
+    desc.className = "pkg-desc";
+    desc.textContent = p.deskripsi || "";
+
+    var price = document.createElement("div");
+    price.className = "pkg-price";
+    price.textContent = rupiahTxt(p.hargaDasar);
+
+    var sub = document.createElement("div");
+    sub.className = "pkg-sub";
+    sub.textContent = "Estimasi " + (p.estimasiMenit || 0) + " menit. Harga jasa, sparepart dihitung terpisah.";
+
+    var ul = document.createElement("ul");
+    ul.className = "pkg-list";
+    (p.butirKerja || []).forEach(function (b) {
+      var li = document.createElement("li");
+      li.textContent = b;
+      ul.appendChild(li);
+    });
+
+    card.appendChild(top);
+    card.appendChild(desc);
+    card.appendChild(price);
+    card.appendChild(sub);
+    card.appendChild(ul);
+    grid.appendChild(card);
+  });
+}
+
+function buildPkgChips() {
+  var wrap = document.getElementById("pkgChips");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  ["Semua", "Matic", "Bebek", "Sport"].forEach(function (kat) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "pkg-chip" + (kat === pkgKategori ? " on" : "");
+    b.textContent = kat;
+    b.addEventListener("click", function () {
+      pkgKategori = kat;
+      buildPkgChips();
+      renderPackages(kat);
+    });
+    wrap.appendChild(b);
+  });
+}
+
+async function loadPackages() {
+  var grid = document.getElementById("pkgGrid");
+  if (!grid) return;
+  try {
+    // Hanya paket yang aktif. Aturan Firestore juga membatasi ini.
+    var snap = await getDocs(query(collection(db, "servicePackages"), where("aktif", "==", true)));
+    pkgItems = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+    pkgItems.sort(function (a, b) { return (a.urutan || 0) - (b.urutan || 0); });
+    window.__packages = pkgItems.map(function (p) { return p.nama; });
+    fillLayanan();
+    buildPkgChips();
+    if (!pkgItems.length) {
+      grid.innerHTML = '<p class="empty">Paket sedang disiapkan.</p>';
+      return;
+    }
+    renderPackages(pkgKategori);
+  } catch (err) {
+    console.error("Gagal memuat paket:", err);
+    grid.innerHTML = '<p class="empty">Paket belum bisa dimuat. Coba muat ulang halaman.</p>';
+  }
+}
+loadPackages();
 
 async function loadGallery() {
   var grid = document.getElementById("galGrid");
