@@ -44,6 +44,12 @@ service cloud.firestore {
     }
 
     // Semua koleksi lain ditutup dulu. Akan dibuka bertahap saat fitur layanan dan galeri dibuat.
+    // Galeri: pengunjung hanya melihat foto yang aktif. Admin mengelola semuanya.
+    match /gallery/{photoId} {
+      allow read: if resource.data.aktif == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

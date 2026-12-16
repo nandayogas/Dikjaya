@@ -548,6 +548,33 @@ async function loadServices() {
   }
 }
 loadServices();
+
+async function loadGallery() {
+  var grid = document.getElementById("galGrid");
+  try {
+    var snap = await getDocs(query(collection(db, "gallery"), where("aktif", "==", true)));
+    var items = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+    items.sort(function (a, b) { return (a.urutan || 0) - (b.urutan || 0); });
+    items = items.slice(0, 12);
+    grid.innerHTML = "";
+    if (!items.length) {
+      grid.innerHTML = '<p class="empty">Foto bengkel akan segera ditampilkan.</p>';
+      return;
+    }
+    items.forEach(function (it) {
+      var img = document.createElement("img");
+      img.src = it.url;
+      img.alt = it.keterangan || "Foto bengkel";
+      img.loading = "lazy";
+      img.style.cssText = "width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #2b2d33;display:block";
+      grid.appendChild(img);
+    });
+  } catch (err) {
+    console.error("Gagal memuat galeri:", err);
+    grid.innerHTML = '<p class="empty">Galeri belum bisa dimuat.</p>';
+  }
+}
+loadGallery();
 </script>
 </body>
 </html>
