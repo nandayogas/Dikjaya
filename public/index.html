@@ -6,6 +6,7 @@
 <title>DIKJAYA MOTOR - Bengkel dan Perawatan Motor</title>
 <meta name="claude:search" content="Landing page bengkel sepeda motor DIKJAYA MOTOR dengan profil bengkel, daftar layanan servis, galeri, dan formulir booking servis. Tampilan merah, hitam, kuning, dan putih bertema automotive workshop.">
 <meta name="theme-color" content="#0b0b0c">
+<script>document.documentElement.classList.add("js");</script>
 <style>
 :root{
   --red:#d6161c; --red-d:#8f0c10; --black:#0b0b0c; --ink:#16171a; --panel:#1c1d21;
@@ -152,6 +153,8 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
 
 /* reveal */
 .reveal{transition:opacity .8s ease,transform .8s ease}
+html.js .reveal{opacity:0;transform:translateY(26px)}
+html.js .reveal.in{opacity:1;transform:none}
 .reveal.in{opacity:1;transform:none}
 
 /* motion preference */
@@ -371,6 +374,9 @@ footer .row{display:flex;flex-direction:column;gap:8px;align-items:flex-start;ju
   } else {
     els.forEach(function(el){ el.classList.add("in"); });
   }
+  setTimeout(function(){
+    els.forEach(function(el){ el.classList.add("in"); });
+  }, 2500);
 
   // Validasi form booking
   var form = document.getElementById("bookForm");
