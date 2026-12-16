@@ -154,7 +154,7 @@ export default function AdminGallery() {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <a href="/admin/bookings" style={linkBtn}>Booking</a>
           <a href="/admin/services" style={linkBtn}>Layanan</a>
-          <button onClick={logout} style={ghostBtn}>Logout</button>
+          <a href="/admin/settings" style={linkBtn}>Pengaturan</a><button onClick={logout} style={ghostBtn}>Logout</button>
         </div>
       </header>
 

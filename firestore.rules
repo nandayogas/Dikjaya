@@ -54,6 +54,12 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    // Pengaturan landing: boleh dibaca publik (tidak ada data rahasia), hanya admin yang mengubah.
+    match /website_settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

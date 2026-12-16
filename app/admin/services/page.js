@@ -146,7 +146,7 @@ export default function AdminServices() {
         <h1 style={{ margin: 0, fontSize: 22 }}>Layanan</h1>
         <div style={{ display: "flex", gap: 10 }}>
           <a href="/admin/bookings" style={{ ...ghostBtn, textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Booking</a><a href="/admin/gallery" style={{ ...ghostBtn, textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Galeri</a>
-          <button onClick={logout} style={ghostBtn}>Logout</button>
+          <a href="/admin/settings" style={{ ...ghostBtn, textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Pengaturan</a><button onClick={logout} style={ghostBtn}>Logout</button>
         </div>
       </header>
 
