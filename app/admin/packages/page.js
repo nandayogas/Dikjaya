@@ -9,6 +9,7 @@ import {
 import { db } from "@/lib/firebase";
 import { useAdmin } from "@/lib/useAdmin";
 import { DEFAULT_PACKAGES, KATEGORI_PAKET } from "@/lib/servicePackages";
+import { JASA_BENGKEL } from "@/lib/jasaBengkel";
 import { AdminHeader, Centered, S } from "@/components/adminUi";
 
 const EMPTY = {
@@ -30,6 +31,10 @@ export default function AdminPackages() {
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
   const [filterKat, setFilterKat] = useState("");
+  const [impor, setImpor] = useState("");
+  const [imporNotice, setImporNotice] = useState("");
+  const [imporError, setImporError] = useState("");
+  const [imporBusy, setImporBusy] = useState(false);
 
   useEffect(() => {
     if (state === "anon") router.replace("/admin/login");
@@ -182,6 +187,59 @@ export default function AdminPackages() {
     }
   }
 
+  // Format tiap baris: nama | harga. Nama yang sudah ada dilewati.
+  async function importBulk() {
+    setImporError("");
+    setImporNotice("");
+    const baris = impor.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (baris.length === 0) return setImporError("Isi daftar dulu, satu baris satu jasa.");
+
+    const existing = new Set(items.map((p) => (p.nama || "").toLowerCase()));
+    const baru = [];
+    const salah = [];
+    baris.forEach((line, i) => {
+      const idx = line.lastIndexOf("|");
+      if (idx < 0) return salah.push(`baris ${i + 1}: harus berbentuk nama | harga`);
+      const nama = line.slice(0, idx).trim();
+      const harga = Number(line.slice(idx + 1).replace(/\D/g, ""));
+      if (nama.length < 3 || nama.length > 100) return salah.push(`baris ${i + 1}: nama 3 sampai 100 karakter`);
+      if (!Number.isInteger(harga) || harga < 0 || harga > 100000000) return salah.push(`baris ${i + 1}: harga tidak valid`);
+      if (existing.has(nama.toLowerCase())) return;
+      existing.add(nama.toLowerCase());
+      baru.push({ nama, harga });
+    });
+    if (salah.length) return setImporError("Ada yang salah: " + salah.join("; "));
+    if (baru.length === 0) return setImporNotice("Semua jasa dalam daftar sudah ada. Tidak ada yang ditambahkan.");
+
+    setImporBusy(true);
+    try {
+      const batch = writeBatch(db);
+      const mulai = items.length;
+      baru.forEach((x, i) => {
+        const ref = doc(collection(db, "servicePackages"));
+        batch.set(ref, {
+          nama: x.nama,
+          deskripsi: "",
+          hargaDasar: x.harga,
+          estimasiMenit: 30,
+          kategori: "Semua",
+          butirKerja: [x.nama],
+          urutan: (mulai + i + 1) * 10,
+          aktif: true,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      });
+      await batch.commit();
+      setImporNotice(`${baru.length} jasa ditambahkan. Cek harganya di daftar di bawah.`);
+      setImpor("");
+    } catch (err) {
+      setImporError("Gagal impor: " + (err.code || err.message));
+    } finally {
+      setImporBusy(false);
+    }
+  }
+
   if (state === "checking") return <Centered>Memeriksa akses...</Centered>;
   if (state === "denied") return <Centered>Akun ini tidak punya akses admin.</Centered>;
   if (state === "anon") return <Centered>Mengalihkan ke halaman login...</Centered>;
@@ -237,6 +295,18 @@ export default function AdminPackages() {
           {form.id && <button type="button" onClick={() => setForm(EMPTY)} style={S.ghostBtn}>Batal</button>}
         </div>
       </form>
+
+      <section style={{ ...S.card, display: "grid", gap: 10 }}>
+        <strong>Impor daftar jasa</strong>
+        <p style={S.hint}>Satu baris satu jasa, format: nama | harga. Nama yang sudah ada tidak akan dobel.</p>
+        <textarea value={impor} rows={6} onChange={(e) => setImpor(e.target.value)} placeholder="Tambal Ban | 10000" style={{ ...S.input, resize: "vertical", fontFamily: "monospace" }} />
+        {imporError && <p role="alert" style={S.error}>{imporError}</p>}
+        {imporNotice && <p role="status" style={S.notice}>{imporNotice}</p>}
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <button type="button" onClick={() => setImpor(JASA_BENGKEL)} style={S.ghostBtn}>Isi daftar bengkel</button>
+          <button type="button" onClick={importBulk} disabled={imporBusy} style={S.primaryBtn}>{imporBusy ? "Mengimpor..." : "Impor"}</button>
+        </div>
+      </section>
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <input placeholder="Cari nama paket" value={search} onChange={(e) => setSearch(e.target.value)} style={{ ...S.input, flex: "1 1 200px" }} />
